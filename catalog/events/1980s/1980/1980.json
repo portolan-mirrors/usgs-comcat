@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1980",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.985,
+     -71.443
+    ],
+    [
+     179.999,
+     -71.443
+    ],
+    [
+     179.999,
+     86.371
+    ],
+    [
+     -179.985,
+     86.371
+    ],
+    [
+     -179.985,
+     -71.443
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.985,
+  -71.443,
+  179.999,
+  86.371
+ ],
+ "properties": {
+  "title": "ComCat events of 1980",
+  "description": "Every ComCat event with an origin time in 1980 (UTC): 1980-01-01 to 1980-12-31.",
+  "datetime": null,
+  "start_datetime": "1980-01-01T00:00:15.830Z",
+  "end_datetime": "1980-12-31T23:48:11.430Z",
+  "table:row_count": 29447,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1980.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1980, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 1648323,
+   "file:checksum": "12202e22531c36a117f8cd2adeaae9b3cea2262317427615c73bcfe227d14e0a1a6f",
+   "table:row_count": 29447,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1980s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1980s/1980/1980.json",
+   "type": "application/json",
+   "title": "ComCat events of 1980"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

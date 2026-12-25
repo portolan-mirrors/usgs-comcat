@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1952",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.933,
+     -69.722
+    ],
+    [
+     179.837,
+     -69.722
+    ],
+    [
+     179.837,
+     73.919
+    ],
+    [
+     -179.933,
+     73.919
+    ],
+    [
+     -179.933,
+     -69.722
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.933,
+  -69.722,
+  179.837,
+  73.919
+ ],
+ "properties": {
+  "title": "ComCat events of 1952",
+  "description": "Every ComCat event with an origin time in 1952 (UTC): 1952-01-01 to 1952-12-30.",
+  "datetime": null,
+  "start_datetime": "1952-01-01T07:04:30.460Z",
+  "end_datetime": "1952-12-30T21:34:37.820Z",
+  "table:row_count": 1187,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1952.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1952, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 90392,
+   "file:checksum": "12209b5a4f05485dc451b7898c8f8281695a8ca11131b475df515572c8a141839ab4",
+   "table:row_count": 1187,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1950s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1950s/1952/1952.json",
+   "type": "application/json",
+   "title": "ComCat events of 1952"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

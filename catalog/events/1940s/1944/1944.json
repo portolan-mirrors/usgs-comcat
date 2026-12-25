@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1944",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.44,
+     -57.368
+    ],
+    [
+     179.27,
+     -57.368
+    ],
+    [
+     179.27,
+     78.546
+    ],
+    [
+     -179.44,
+     78.546
+    ],
+    [
+     -179.44,
+     -57.368
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.44,
+  -57.368,
+  179.27,
+  78.546
+ ],
+ "properties": {
+  "title": "ComCat events of 1944",
+  "description": "Every ComCat event with an origin time in 1944 (UTC): 1944-01-02 to 1944-12-31.",
+  "datetime": null,
+  "start_datetime": "1944-01-02T10:59:58.550Z",
+  "end_datetime": "1944-12-31T21:55:36.140Z",
+  "table:row_count": 528,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1944.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1944, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 48421,
+   "file:checksum": "12207ed518a32effe7cd726bb9b5293a8a38a846ac4d9d5cb3484194c55d9f560f90",
+   "table:row_count": 528,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1940s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1940s/1944/1944.json",
+   "type": "application/json",
+   "title": "ComCat events of 1944"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

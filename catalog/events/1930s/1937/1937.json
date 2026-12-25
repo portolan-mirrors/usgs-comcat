@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1937",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.286,
+     -60.047
+    ],
+    [
+     178.572,
+     -60.047
+    ],
+    [
+     178.572,
+     74.91
+    ],
+    [
+     -179.286,
+     74.91
+    ],
+    [
+     -179.286,
+     -60.047
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.286,
+  -60.047,
+  178.572,
+  74.91
+ ],
+ "properties": {
+  "title": "ComCat events of 1937",
+  "description": "Every ComCat event with an origin time in 1937 (UTC): 1937-01-02 to 1937-12-31.",
+  "datetime": null,
+  "start_datetime": "1937-01-02T14:03:58.230Z",
+  "end_datetime": "1937-12-31T17:41:28.990Z",
+  "table:row_count": 701,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1937.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1937, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 59639,
+   "file:checksum": "1220fdfa38f609f00aa9e1d2a1c5194e5bea16583d9536e7671e5c733a3b5e9b87df",
+   "table:row_count": 701,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1930s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1930s/1937/1937.json",
+   "type": "application/json",
+   "title": "ComCat events of 1937"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

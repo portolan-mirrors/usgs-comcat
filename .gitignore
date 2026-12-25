@@ -36,3 +36,9 @@ __pycache__/
 *.pyc
 .venv/
 .ruff_cache/
+
+# roborev snapshots
+/.roborev/
+
+# grader output: kept locally, not in git
+/grades/

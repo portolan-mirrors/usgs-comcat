@@ -1,0 +1,510 @@
+{
+ "type": "Collection",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+  "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+ ],
+ "id": "events",
+ "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events",
+ "description": "Every event in the [ANSS Comprehensive Earthquake Catalog](https://earthquake.usgs.gov/data/comcat/) (ComCat), the USGS's global catalog of earthquakes and other seismic events (explosions, quarry blasts, ice quakes and more), from the earliest historical entries to the last daily sync: origin time, epicenter, depth, preferred magnitude and its type, review status, the contributing networks and every associated event id. Paged from the [FDSN event web service](https://earthquake.usgs.gov/fdsnws/event/1/) into one Hilbert-sorted GeoParquet per year of origin time, with map tiles of the events of M2.5 and larger, and synced daily, revisions and deletions included. Read the [agent guide](AGENTS.md) before you compare magnitudes or count events.",
+ "license": "other",
+ "keywords": [
+  "earthquakes",
+  "seismicity",
+  "seismology",
+  "ComCat",
+  "ANSS",
+  "USGS",
+  "FDSN",
+  "magnitude",
+  "hazard",
+  "global"
+ ],
+ "providers": [
+  {
+   "name": "U.S. Geological Survey (USGS) Earthquake Hazards Program",
+   "description": "Operates the Advanced National Seismic System (ANSS) Comprehensive Earthquake Catalog (ComCat), which holds event parameters contributed by seismic networks around the world, and serves the FDSN event web service.",
+   "roles": [
+    "producer",
+    "licensor"
+   ],
+   "url": "https://earthquake.usgs.gov/data/comcat/"
+  },
+  {
+   "name": "Portolan Mirrors",
+   "description": "Pages the FDSN event API into year-partitioned GeoParquet, builds M2.5+ map tiles, styles and documentation, syncs revisions and deletions daily, and hosts the mirror on Source Cooperative. Values are copied unchanged.",
+   "roles": [
+    "processor",
+    "host"
+   ],
+   "url": "https://github.com/portolan-mirrors/usgs-comcat",
+   "email": "nissim@radiant.earth"
+  }
+ ],
+ "attribution": "U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: Various, https://doi.org/10.5066/F7MS3QZH.",
+ "sci:doi": "10.5066/F7MS3QZH",
+ "sci:citation": "U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: Various, https://doi.org/10.5066/F7MS3QZH.",
+ "extent": {
+  "spatial": {
+   "bbox": [
+    [
+     -179.9997,
+     -84.4932,
+     180.0,
+     87.386
+    ]
+   ]
+  },
+  "temporal": {
+   "interval": [
+    [
+     "1568-01-01T00:00:00.000Z",
+     null
+    ]
+   ]
+  }
+ },
+ "updated": "2026-12-25T06:16:00Z",
+ "comcat:high_water": "2026-12-25T06:14:31.762Z",
+ "processing_notes": "tools/fetch.py pages the [FDSN event web service](https://earthquake.usgs.gov/fdsnws/event/1/) (`https://earthquake.usgs.gov/fdsnws/event/1/query`) by windows of origin time. Each window is sized with the `count` endpoint and split until it holds at most 15,000 events, under the API's 20,000-event cap; three requests at a time, retries with backoff, User-Agent `Mozilla/5.0 (compatible; portolan-mirror/1.0)`. Each window is fetched as GeoJSON and as CSV (the CSV adds horizontalError, depthError, magError, magNst, locationSource and magSource) and the two are joined on the event id. tools/build_data.py keeps one row per id (newest `updated`), drops the API's `tz`, `url`, `detail` and `title` (constant, or derived from other columns), turns `ids`, `sources` and `types` into lists, moves longitude and latitude into a 2D point geometry (depth stays a column), checks every status, time and coordinate, and writes GeoParquet 1.1 (zstd, bbox covering) per year of origin time, Hilbert-sorted; events before 1900 share one partition. The PMTiles (tippecanoe, zoom 0 to 10) hold every event of M2.5 or larger, thinned by zoom: M6+ from zoom 0, M5.5+ from zoom 2, M5+ from zoom 3, M4.5+ from zoom 4, M4+ from zoom 5, M3.5+ from zoom 6, M3+ from zoom 7, M2.5+ from zoom 8. The daily sync (tools/sync.py) re-pulls every event updated in the last 90 days with `updatedafter` and `includedeleted=true`, removes deleted and merged ids, and rewrites only the partitions whose rows changed.",
+ "assets": {
+  "items": {
+   "href": "./items.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Item index (stac-geoparquet)",
+   "description": "One row per partition item, with its assets and extents: the stac-geoparquet mirror of the item JSON.",
+   "roles": [
+    "collection-mirror"
+   ],
+   "file:size": 30027,
+   "file:checksum": "12205cb8da4a5397d7089e3a389ef97ad52cabff1b96c63ee7aef2075b0e53d7095e"
+  },
+  "pmtiles": {
+   "href": "./events.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Events of M2.5 and larger, PMTiles (layer: events)",
+   "description": "Vector tiles, zoom 0 to 10, of every event of magnitude 2.5 or larger, all years. Small events appear only at higher zooms: M6+ from zoom 0, M5.5+ from zoom 2, M5+ from zoom 3, M4.5+ from zoom 4, M4+ from zoom 5, M3.5+ from zoom 6, M3+ from zoom 7, M2.5+ from zoom 8. Carries `id`, `time`, `mag`, `magType`, `depth`, `type`, `status`, `net`, `place`, `year` (`time` as ISO text; `year` exists only in the tiles). Query the GeoParquet for smaller events and the other columns.",
+   "roles": [
+    "visual",
+    "overview"
+   ],
+   "file:size": 221107512,
+   "file:checksum": "122095a20b82e59b6313555a03244679e2515060a703d336b4703f888913baa09bce",
+   "pmtiles:layers": [
+    "events"
+   ]
+  },
+  "style-magnitude": {
+   "href": "./styles/magnitude.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Magnitude",
+   "description": "Every event of M2.5 or larger, coloured and sized by its preferred magnitude; the largest events show from zoom 0, smaller ones as you zoom in. Classes: M2.5 to 4, M4 to 5, M5 to 6, M6 to 7, M7 and larger.",
+   "roles": [
+    "style",
+    "default"
+   ],
+   "file:size": 1575,
+   "file:checksum": "122063d0be4ee36d1f7a9200bf9a40270ad73b8aee494280783d03a96928c66cc1b7"
+  },
+  "style-depth": {
+   "href": "./styles/depth.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Depth zone",
+   "description": "Events of M2.5 or larger coloured by the USGS depth zones: shallow (0 to 70 km), intermediate (70 to 300 km) and deep (300 to 700 km); sized by magnitude. Classes: Shallow, 0 to 70 km, Intermediate, 70 to 300 km, Deep, 300 km and deeper.",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1536,
+   "file:checksum": "122056368fa1ce637e45332a35afec7e1f34755a5b72e1bab6b9c2e2444fdef58b6a"
+  },
+  "style-review-status": {
+   "href": "./styles/review-status.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Review status",
+   "description": "Events of M2.5 or larger by whether a human has reviewed them (`status`); sized by magnitude. Classes: Reviewed by a human, Automatic, not reviewed.",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1536,
+   "file:checksum": "122059478c84d8941b4a674356a8ed1da707e38d143e7ef30dc47c386c1e1aaaf959"
+  },
+  "thumbnail": {
+   "href": "./thumbnail.png",
+   "type": "image/png",
+   "title": "Magnitude style over a light basemap",
+   "description": "Render of the default style (every event of M2.5 or larger) over a light basemap, whole world.",
+   "roles": [
+    "thumbnail"
+   ],
+   "file:size": 392977,
+   "file:checksum": "1220b5a95262fc50899e99faf5bbe107360aecd0f580207df8c72bbeff1b5038b51a"
+  }
+ },
+ "item_assets": {
+  "data": {
+   "type": "application/vnd.apache.parquet",
+   "roles": [
+    "data"
+   ],
+   "title": "Partition, GeoParquet"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "Collection README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "Collection agent guide"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  },
+  {
+   "rel": "describedby",
+   "href": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php",
+   "type": "text/html",
+   "title": "ComCat event terms: the meaning of every field"
+  },
+  {
+   "rel": "describedby",
+   "href": "https://www.usgs.gov/programs/earthquake-hazards/magnitude-types",
+   "type": "text/html",
+   "title": "USGS magnitude types: what each magType means and when it is authoritative"
+  },
+  {
+   "rel": "describedby",
+   "href": "https://earthquake.usgs.gov/data/comcat/",
+   "type": "text/html",
+   "title": "ComCat overview page"
+  },
+  {
+   "rel": "license",
+   "href": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "type": "text/html",
+   "title": "USGS copyrights and credits: USGS-authored data are in the U.S. public domain"
+  },
+  {
+   "rel": "cite-as",
+   "href": "https://doi.org/10.5066/F7MS3QZH",
+   "type": "text/html",
+   "title": "ANSS ComCat (DOI 10.5066/F7MS3QZH)"
+  },
+  {
+   "rel": "related",
+   "href": "https://data.source.coop/portolan-mirrors/ncei-hazards/earthquakes/collection.json",
+   "type": "application/json",
+   "title": "NOAA NCEI Global Significant Earthquake Database (Portolan mirror): the earthquakes NCEI classes as significant, from 2150 BC, with deaths and damage"
+  },
+  {
+   "rel": "pmtiles",
+   "href": "./events.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Events of M2.5 and larger, PMTiles (layer: events)",
+   "pmtiles:layers": [
+    "events"
+   ]
+  },
+  {
+   "rel": "child",
+   "href": "./pre-1900/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events before 1900"
+  },
+  {
+   "rel": "child",
+   "href": "./1900s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1900s"
+  },
+  {
+   "rel": "child",
+   "href": "./1910s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1910s"
+  },
+  {
+   "rel": "child",
+   "href": "./1920s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1920s"
+  },
+  {
+   "rel": "child",
+   "href": "./1930s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1930s"
+  },
+  {
+   "rel": "child",
+   "href": "./1940s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1940s"
+  },
+  {
+   "rel": "child",
+   "href": "./1950s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1950s"
+  },
+  {
+   "rel": "child",
+   "href": "./1960s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1960s"
+  },
+  {
+   "rel": "child",
+   "href": "./1970s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1970s"
+  },
+  {
+   "rel": "child",
+   "href": "./1980s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1980s"
+  },
+  {
+   "rel": "child",
+   "href": "./1990s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1990s"
+  },
+  {
+   "rel": "child",
+   "href": "./2000s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 2000s"
+  },
+  {
+   "rel": "child",
+   "href": "./2010s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 2010s"
+  },
+  {
+   "rel": "child",
+   "href": "./2020s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 2020s"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/collection.json",
+   "type": "text/html",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/usgs-comcat",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/usgs-comcat/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/usgs-comcat",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ],
+ "table:columns": [
+  {
+   "name": "id",
+   "type": "string",
+   "description": "Preferred event id: the network code followed by the network's event code (for example `us7000abcd`). The id of an event can change when ComCat associates it with a solution from another network; every id it has carried is in `ids`. The event page is https://earthquake.usgs.gov/earthquakes/eventpage/<id>."
+  },
+  {
+   "name": "time",
+   "type": "timestamp",
+   "description": "Origin time of the event, UTC, to the millisecond (API `time`)."
+  },
+  {
+   "name": "updated",
+   "type": "timestamp",
+   "description": "Time the event was most recently updated in ComCat, UTC (API `updated`)."
+  },
+  {
+   "name": "mag",
+   "type": "float64",
+   "description": "Magnitude of the event, of the type in `magType`. ComCat reports the preferred magnitude, which can be any of the magnitude types; magnitudes of different types are not strictly comparable. Null when no magnitude was computed."
+  },
+  {
+   "name": "magType",
+   "type": "string",
+   "description": "Method or algorithm used to calculate the preferred magnitude (for example `mww`, `mb`, `ml`, `md`). See the agent guide for the common types."
+  },
+  {
+   "name": "depth",
+   "type": "float64",
+   "description": "Depth of the event in kilometers, where the rupture begins. Per the event terms page it may be relative to the WGS84 geoid, mean sea level, or the average elevation of the stations, depending on the network; it can be negative. Poorly constrained depths are often fixed at a default (33 km, or 5 or 10 km)."
+  },
+  {
+   "name": "place",
+   "type": "string",
+   "description": "Textual description of the named geographic region near the event: a city name or a Flinn-Engdahl region name. A label, not a stable key."
+  },
+  {
+   "name": "type",
+   "type": "string",
+   "description": "Type of seismic event (`earthquake`, `quarry blast`, `explosion`, `ice quake`, `other event` and others). Filter on it to keep only earthquakes."
+  },
+  {
+   "name": "status",
+   "type": "string",
+   "description": "Whether a human has reviewed the event: `automatic` (posted directly by automatic processing systems, not verified or altered by a human) or `reviewed` (looked at by a human; the review can range from a quick validity check to a careful reanalysis). Copied unchanged: a few thousand older events carry `REVIEWED`, `AUTOMATIC`, `manual` or `MANUAL`, so compare with `lower(status)`."
+  },
+  {
+   "name": "net",
+   "type": "string",
+   "description": "ID of the data contributor that is the preferred information source for the event."
+  },
+  {
+   "name": "code",
+   "type": "string",
+   "description": "Identifying code assigned by, and unique within, the preferred source (`net`)."
+  },
+  {
+   "name": "ids",
+   "type": "list<string>",
+   "description": "Every event id associated with the event, preferred and others (the API's comma-wrapped `ids` string, as a list). Find an event by any of its ids with `list_contains(ids, '...')`."
+  },
+  {
+   "name": "sources",
+   "type": "list<string>",
+   "description": "Network contributors whose data are associated with the event, as a list (API `sources`)."
+  },
+  {
+   "name": "types",
+   "type": "list<string>",
+   "description": "Product types associated with the event, as a list (API `types`, for example `origin`, `phase-data`, `moment-tensor`, `shakemap`, `dyfi`)."
+  },
+  {
+   "name": "nst",
+   "type": "int32",
+   "description": "Total number of seismic stations used to determine the earthquake location."
+  },
+  {
+   "name": "gap",
+   "type": "float64",
+   "description": "Largest azimuthal gap between azimuthally adjacent stations, in degrees. Smaller numbers mean a more reliable horizontal position; over 180 degrees typically means large location and depth uncertainty."
+  },
+  {
+   "name": "dmin",
+   "type": "float64",
+   "description": "Horizontal distance from the epicenter to the nearest station, in degrees (1 degree is about 111.2 km)."
+  },
+  {
+   "name": "rms",
+   "type": "float64",
+   "description": "Root-mean-square travel time residual of the location, in seconds."
+  },
+  {
+   "name": "horizontalError",
+   "type": "float64",
+   "description": "Uncertainty of the reported location, in kilometers: the largest projection of the three principal errors on a horizontal plane (from the API's CSV format)."
+  },
+  {
+   "name": "depthError",
+   "type": "float64",
+   "description": "Uncertainty of the reported depth, in kilometers (from the API's CSV format)."
+  },
+  {
+   "name": "magError",
+   "type": "float64",
+   "description": "Uncertainty of the reported magnitude: the estimated standard error of the magnitude, for the magnitude type reported (from the API's CSV format)."
+  },
+  {
+   "name": "magNst",
+   "type": "int32",
+   "description": "Number of seismic stations used to calculate the magnitude (from the API's CSV format)."
+  },
+  {
+   "name": "locationSource",
+   "type": "string",
+   "description": "Network that originally authored the reported location (from the API's CSV format)."
+  },
+  {
+   "name": "magSource",
+   "type": "string",
+   "description": "Network that originally authored the reported magnitude (from the API's CSV format)."
+  },
+  {
+   "name": "felt",
+   "type": "int32",
+   "description": "Number of felt reports submitted to the Did You Feel It? (DYFI) system."
+  },
+  {
+   "name": "cdi",
+   "type": "float64",
+   "description": "Maximum reported intensity for the event, computed by Did You Feel It? (DYFI), as the decimal equivalent of the roman-numeral intensity (0 to 10)."
+  },
+  {
+   "name": "mmi",
+   "type": "float64",
+   "description": "Maximum estimated instrumental intensity for the event, computed by ShakeMap, as the decimal equivalent of the roman-numeral intensity (0 to 10)."
+  },
+  {
+   "name": "alert",
+   "type": "string",
+   "description": "PAGER alert level: `green`, `yellow`, `orange` or `red`. Null when PAGER did not run."
+  },
+  {
+   "name": "tsunami",
+   "type": "int32",
+   "description": "1 for large events in oceanic regions, 0 otherwise. The existence or value of this flag does not indicate whether a tsunami actually did or will exist."
+  },
+  {
+   "name": "sig",
+   "type": "int32",
+   "description": "How significant the event is (typical values 0 to 1,000); larger is more significant. Determined from magnitude, maximum MMI, felt reports and estimated impact."
+  },
+  {
+   "name": "geometry",
+   "type": "binary",
+   "description": "Epicenter as a 2D WKB point, longitude and latitude in WGS 84 (OGC:CRS84). The depth is the `depth` column."
+  },
+  {
+   "name": "bbox",
+   "type": "struct",
+   "description": "Bounding box of the geometry (GeoParquet 1.1 covering), for bbox-filtered reads."
+  }
+ ],
+ "table:row_count": 4936250
+}

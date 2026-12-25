@@ -1,0 +1,127 @@
+{
+ "type": "Catalog",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+ ],
+ "id": "events-1900s",
+ "title": "ComCat events of the 1900s",
+ "description": "The ComCat partitions of the 1900s, one item per year; each item's `data` asset is a GeoParquet of the events. The columns, the recipes and the quirks are in the [collection agent guide](../AGENTS.md).",
+ "updated": "2026-12-25T06:16:00Z",
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1900s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1900s"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "ComCat events of the 1900s README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "ComCat events of the 1900s agent guide"
+  },
+  {
+   "rel": "item",
+   "href": "./1900/1900.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1900"
+  },
+  {
+   "rel": "item",
+   "href": "./1901/1901.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1901"
+  },
+  {
+   "rel": "item",
+   "href": "./1902/1902.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1902"
+  },
+  {
+   "rel": "item",
+   "href": "./1903/1903.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1903"
+  },
+  {
+   "rel": "item",
+   "href": "./1904/1904.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1904"
+  },
+  {
+   "rel": "item",
+   "href": "./1905/1905.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1905"
+  },
+  {
+   "rel": "item",
+   "href": "./1906/1906.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1906"
+  },
+  {
+   "rel": "item",
+   "href": "./1907/1907.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1907"
+  },
+  {
+   "rel": "item",
+   "href": "./1908/1908.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1908"
+  },
+  {
+   "rel": "item",
+   "href": "./1909/1909.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1909"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1900s/catalog.json",
+   "type": "text/html",
+   "title": "ComCat events of the 1900s in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/usgs-comcat",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/usgs-comcat/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/usgs-comcat",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "type": "Catalog",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+ ],
+ "id": "events-2010s",
+ "title": "ComCat events of the 2010s",
+ "description": "The ComCat partitions of the 2010s, one item per year; each item's `data` asset is a GeoParquet of the events. The columns, the recipes and the quirks are in the [collection agent guide](../AGENTS.md).",
+ "updated": "2026-12-25T06:16:00Z",
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/2010s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 2010s"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "ComCat events of the 2010s README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "ComCat events of the 2010s agent guide"
+  },
+  {
+   "rel": "item",
+   "href": "./2010/2010.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 2010"
+  },
+  {
+   "rel": "item",
+   "href": "./2011/2011.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 2011"
+  },
+  {
+   "rel": "item",
+   "href": "./2012/2012.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 2012"
+  },
+  {
+   "rel": "item",
+   "href": "./2013/2013.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 2013"
+  },
+  {
+   "rel": "item",
+   "href": "./2014/2014.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 2014"
+  },
+  {
+   "rel": "item",
+   "href": "./2015/2015.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 2015"
+  },
+  {
+   "rel": "item",
+   "href": "./2016/2016.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 2016"
+  },
+  {
+   "rel": "item",
+   "href": "./2017/2017.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 2017"
+  },
+  {
+   "rel": "item",
+   "href": "./2018/2018.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 2018"
+  },
+  {
+   "rel": "item",
+   "href": "./2019/2019.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 2019"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2010s/catalog.json",
+   "type": "text/html",
+   "title": "ComCat events of the 2010s in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/usgs-comcat",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/usgs-comcat/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/usgs-comcat",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ]
+}

@@ -135,9 +135,16 @@ def main() -> int:
         action="store_true",
         help="re-upload everything; skip the remote listing",
     )
+    parser.add_argument(
+        "--data-dir",
+        help="walk this directory instead of data_dir (the sync job stages "
+             "only what it rebuilt)",
+    )
     args = parser.parse_args()
 
     config = load_config()
+    if args.data_dir:
+        config["data_dir"] = args.data_dir
     base = data_root(config)
 
     stale = unedited_sentinels(config)

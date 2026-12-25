@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "2022",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.9997,
+     -69.7739
+    ],
+    [
+     179.9981,
+     -69.7739
+    ],
+    [
+     179.9981,
+     86.6477
+    ],
+    [
+     -179.9997,
+     86.6477
+    ],
+    [
+     -179.9997,
+     -69.7739
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.9997,
+  -69.7739,
+  179.9981,
+  86.6477
+ ],
+ "properties": {
+  "title": "ComCat events of 2022",
+  "description": "Every ComCat event with an origin time in 2022 (UTC): 2022-01-01 to 2022-12-31.",
+  "datetime": null,
+  "start_datetime": "2022-01-01T00:01:06.780Z",
+  "end_datetime": "2022-12-31T23:54:48.008Z",
+  "table:row_count": 150740,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./2022.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 2022, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 9366138,
+   "file:checksum": "122031ad307398b0e8b55ea773d50d420dec780afcc6498260c08b4536f13f369837",
+   "table:row_count": 150740,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 2020s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/2020s/2022/2022.json",
+   "type": "application/json",
+   "title": "ComCat events of 2022"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

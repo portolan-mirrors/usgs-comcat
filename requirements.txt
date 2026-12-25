@@ -1,0 +1,6 @@
+duckdb==2.0.1
+pyyaml==6.0.5
+boto3==1.45.8
+pillow==13.0.0
+pyarrow==27.0.0
+rustac==0.9.19

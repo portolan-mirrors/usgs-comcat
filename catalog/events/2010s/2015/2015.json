@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "2015",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.9983,
+     -71.7339
+    ],
+    [
+     179.9977,
+     -71.7339
+    ],
+    [
+     179.9977,
+     87.092
+    ],
+    [
+     -179.9983,
+     87.092
+    ],
+    [
+     -179.9983,
+     -71.7339
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.9983,
+  -71.7339,
+  179.9977,
+  87.092
+ ],
+ "properties": {
+  "title": "ComCat events of 2015",
+  "description": "Every ComCat event with an origin time in 2015 (UTC): 2015-01-01 to 2015-12-31.",
+  "datetime": null,
+  "start_datetime": "2015-01-01T00:05:41.425Z",
+  "end_datetime": "2015-12-31T23:58:54.931Z",
+  "table:row_count": 127306,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./2015.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 2015, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 7696762,
+   "file:checksum": "122000b4c825794b14f9db6a5fcd9109f47066a5d6b183c511828acb1bffc921023f",
+   "table:row_count": 127306,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 2010s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/2010s/2015/2015.json",
+   "type": "application/json",
+   "title": "ComCat events of 2015"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1966",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.887,
+     -60.582
+    ],
+    [
+     179.798,
+     -60.582
+    ],
+    [
+     179.798,
+     78.57
+    ],
+    [
+     -179.887,
+     78.57
+    ],
+    [
+     -179.887,
+     -60.582
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.887,
+  -60.582,
+  179.798,
+  78.57
+ ],
+ "properties": {
+  "title": "ComCat events of 1966",
+  "description": "Every ComCat event with an origin time in 1966 (UTC): 1966-01-01 to 1966-12-31.",
+  "datetime": null,
+  "start_datetime": "1966-01-01T06:02:04.180Z",
+  "end_datetime": "1966-12-31T22:15:16.670Z",
+  "table:row_count": 1765,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1966.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1966, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 131306,
+   "file:checksum": "1220fdcda2f6e33372968b170071ab1d8d8d5cbb2a7461f16883a20f0f07f6bfef68",
+   "table:row_count": 1765,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1960s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1960s/1966/1966.json",
+   "type": "application/json",
+   "title": "ComCat events of 1966"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

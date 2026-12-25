@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1915",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.766,
+     -22.81
+    ],
+    [
+     167.361,
+     -22.81
+    ],
+    [
+     167.361,
+     77.296
+    ],
+    [
+     -179.766,
+     77.296
+    ],
+    [
+     -179.766,
+     -22.81
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.766,
+  -22.81,
+  167.361,
+  77.296
+ ],
+ "properties": {
+  "title": "ComCat events of 1915",
+  "description": "Every ComCat event with an origin time in 1915 (UTC): 1915-01-05 to 1915-12-31.",
+  "datetime": null,
+  "start_datetime": "1915-01-05T14:33:18.010Z",
+  "end_datetime": "1915-12-31T18:50:52.870Z",
+  "table:row_count": 109,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1915.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1915, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 16295,
+   "file:checksum": "12208f5fd57dcd56ca4e3417798db7057bc31456abdb18b430c88dfa49a2ff5a44ad",
+   "table:row_count": 109,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1910s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1910s/1915/1915.json",
+   "type": "application/json",
+   "title": "ComCat events of 1915"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

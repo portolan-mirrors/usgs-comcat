@@ -1,0 +1,85 @@
+name: Publish
+
+# Publish on merge: a change to catalog/ on main reaches the bucket with no
+# maintainer step. Metadata only; the data files are uploaded by hand or by
+# the sync workflow. Shares the "publish" concurrency group with sync.yml, so
+# the two never write at once.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "catalog/**"
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      # The tip of main, not the trigger commit: a publish queued behind a
+      # sync must include the sync's commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install the publisher and the validators
+        run: |
+          python -m pip install -r requirements.txt 'rashid>=0.5.2,<0.6.0'
+          npm install --global stac-node-validator@2.0.0
+
+      - name: Gates
+        env:
+          CI_LIGHT: "1"
+        run: python3 tests/run_all.py
+
+      # Stop if the bucket holds metadata that main does not: a sync that
+      # published and then failed to commit. Commit the sync's artifact first.
+      - name: Check the bucket is not ahead of main
+        run: python3 tools/check_sync.py --allow-behind
+
+      # Only main publishes. GitHub compares strings in `if:` without case,
+      # so the check is in the shell.
+      - name: Refuse to publish from a branch
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "publish runs only from main, not $GITHUB_REF"; exit 1
+          fi
+
+      - name: Point the publisher at the bucket behind Source Cooperative
+        run: |
+          sed -i 's#^write_prefix: .*#write_prefix: s3://us-west-2.opendata.source.coop/portolan-mirrors/usgs-comcat#' catalog.publish.yaml
+          sed -i '/^profile:/d' catalog.publish.yaml
+
+      - name: Assume the Source Cooperative write role
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: arn:aws:iam::939788573396:role/source-coop-portolan-mirrors
+          role-session-name: ${{ github.event.repository.name }}-${{ github.run_id }}
+          aws-region: us-west-2
+
+      - name: Publish the metadata
+        run: python3 tools/publish.py --confirm
+
+      - name: Confirm the bucket matches main
+        run: python3 tools/check_sync.py

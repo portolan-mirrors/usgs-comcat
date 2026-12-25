@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "2001",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.999,
+     -65.346
+    ],
+    [
+     179.999,
+     -65.346
+    ],
+    [
+     179.999,
+     85.969
+    ],
+    [
+     -179.999,
+     85.969
+    ],
+    [
+     -179.999,
+     -65.346
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.999,
+  -65.346,
+  179.999,
+  85.969
+ ],
+ "properties": {
+  "title": "ComCat events of 2001",
+  "description": "Every ComCat event with an origin time in 2001 (UTC): 2001-01-01 to 2001-12-31.",
+  "datetime": null,
+  "start_datetime": "2001-01-01T00:07:48.800Z",
+  "end_datetime": "2001-12-31T23:44:02.810Z",
+  "table:row_count": 77856,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./2001.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 2001, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 4329980,
+   "file:checksum": "12201504a947ff5d071ca9c03af1a2afce566e378692ae461123dd2ee6729fd7f88b",
+   "table:row_count": 77856,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 2000s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/2000s/2001/2001.json",
+   "type": "application/json",
+   "title": "ComCat events of 2001"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

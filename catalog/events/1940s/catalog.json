@@ -1,0 +1,127 @@
+{
+ "type": "Catalog",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+ ],
+ "id": "events-1940s",
+ "title": "ComCat events of the 1940s",
+ "description": "The ComCat partitions of the 1940s, one item per year; each item's `data` asset is a GeoParquet of the events. The columns, the recipes and the quirks are in the [collection agent guide](../AGENTS.md).",
+ "updated": "2026-12-25T06:16:00Z",
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1940s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1940s"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "ComCat events of the 1940s README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "ComCat events of the 1940s agent guide"
+  },
+  {
+   "rel": "item",
+   "href": "./1940/1940.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1940"
+  },
+  {
+   "rel": "item",
+   "href": "./1941/1941.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1941"
+  },
+  {
+   "rel": "item",
+   "href": "./1942/1942.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1942"
+  },
+  {
+   "rel": "item",
+   "href": "./1943/1943.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1943"
+  },
+  {
+   "rel": "item",
+   "href": "./1944/1944.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1944"
+  },
+  {
+   "rel": "item",
+   "href": "./1945/1945.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1945"
+  },
+  {
+   "rel": "item",
+   "href": "./1946/1946.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1946"
+  },
+  {
+   "rel": "item",
+   "href": "./1947/1947.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1947"
+  },
+  {
+   "rel": "item",
+   "href": "./1948/1948.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1948"
+  },
+  {
+   "rel": "item",
+   "href": "./1949/1949.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1949"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1940s/catalog.json",
+   "type": "text/html",
+   "title": "ComCat events of the 1940s in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/usgs-comcat",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/usgs-comcat/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/usgs-comcat",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ]
+}

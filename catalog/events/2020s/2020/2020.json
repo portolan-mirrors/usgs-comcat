@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "2020",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.998,
+     -82.8837
+    ],
+    [
+     179.9993,
+     -82.8837
+    ],
+    [
+     179.9993,
+     87.386
+    ],
+    [
+     -179.998,
+     87.386
+    ],
+    [
+     -179.998,
+     -82.8837
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.998,
+  -82.8837,
+  179.9993,
+  87.386
+ ],
+ "properties": {
+  "title": "ComCat events of 2020",
+  "description": "Every ComCat event with an origin time in 2020 (UTC): 2020-01-01 to 2020-12-31.",
+  "datetime": null,
+  "start_datetime": "2020-01-01T00:01:56.590Z",
+  "end_datetime": "2020-12-31T23:57:50.230Z",
+  "table:row_count": 202129,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./2020.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 2020, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 11697235,
+   "file:checksum": "12204aafa4df0b4b7b69545e1b8124397523e83f6adbee8f206c9e3dd780d50166c0",
+   "table:row_count": 202129,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 2020s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/2020s/2020/2020.json",
+   "type": "application/json",
+   "title": "ComCat events of 2020"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

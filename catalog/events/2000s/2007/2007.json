@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "2007",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.996,
+     -71.64
+    ],
+    [
+     180.0,
+     -71.64
+    ],
+    [
+     180.0,
+     86.926
+    ],
+    [
+     -179.996,
+     86.926
+    ],
+    [
+     -179.996,
+     -71.64
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.996,
+  -71.64,
+  180.0,
+  86.926
+ ],
+ "properties": {
+  "title": "ComCat events of 2007",
+  "description": "Every ComCat event with an origin time in 2007 (UTC): 2007-01-01 to 2007-12-31.",
+  "datetime": null,
+  "start_datetime": "2007-01-01T00:01:21.120Z",
+  "end_datetime": "2007-12-31T23:54:12.390Z",
+  "table:row_count": 98499,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./2007.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 2007, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 5533477,
+   "file:checksum": "1220e924b7e2b667183b2ef95ada1cd04b9d8f361cb40edde19cb84a566b2f64ceee",
+   "table:row_count": 98499,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 2000s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/2000s/2007/2007.json",
+   "type": "application/json",
+   "title": "ComCat events of 2007"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

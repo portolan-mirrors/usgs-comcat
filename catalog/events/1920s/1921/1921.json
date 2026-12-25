@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1921",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -178.075,
+     -55.623
+    ],
+    [
+     177.554,
+     -55.623
+    ],
+    [
+     177.554,
+     67.011
+    ],
+    [
+     -178.075,
+     67.011
+    ],
+    [
+     -178.075,
+     -55.623
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -178.075,
+  -55.623,
+  177.554,
+  67.011
+ ],
+ "properties": {
+  "title": "ComCat events of 1921",
+  "description": "Every ComCat event with an origin time in 1921 (UTC): 1921-01-02 to 1921-12-18.",
+  "datetime": null,
+  "start_datetime": "1921-01-02T07:06:35.830Z",
+  "end_datetime": "1921-12-18T15:29:27.130Z",
+  "table:row_count": 116,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1921.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1921, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 16073,
+   "file:checksum": "1220253e75c1414f0e27635b1dbb17d2b450c9842b1b2cf0dd537303ff06052c17b9",
+   "table:row_count": 116,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1920s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1920s/1921/1921.json",
+   "type": "application/json",
+   "title": "ComCat events of 1921"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

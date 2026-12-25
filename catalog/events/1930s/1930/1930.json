@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1930",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.767,
+     -60.597
+    ],
+    [
+     179.81,
+     -60.597
+    ],
+    [
+     179.81,
+     71.744
+    ],
+    [
+     -179.767,
+     71.744
+    ],
+    [
+     -179.767,
+     -60.597
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.767,
+  -60.597,
+  179.81,
+  71.744
+ ],
+ "properties": {
+  "title": "ComCat events of 1930",
+  "description": "Every ComCat event with an origin time in 1930 (UTC): 1930-01-05 to 1930-12-25.",
+  "datetime": null,
+  "start_datetime": "1930-01-05T01:19:53.150Z",
+  "end_datetime": "1930-12-25T13:07:23.220Z",
+  "table:row_count": 345,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1930.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1930, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 30417,
+   "file:checksum": "122083dadf08bdc0cf0bb10f26e1da4d67719da8a4ba0d39efa59a9cb335d2ecf501",
+   "table:row_count": 345,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1930s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1930s/1930/1930.json",
+   "type": "application/json",
+   "title": "ComCat events of 1930"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

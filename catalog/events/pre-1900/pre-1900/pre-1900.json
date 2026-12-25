@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "pre-1900",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -174.5,
+     16.73
+    ],
+    [
+     179.5,
+     16.73
+    ],
+    [
+     179.5,
+     62.0
+    ],
+    [
+     -174.5,
+     62.0
+    ],
+    [
+     -174.5,
+     16.73
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -174.5,
+  16.73,
+  179.5,
+  62.0
+ ],
+ "properties": {
+  "title": "ComCat events before 1900",
+  "description": "Every ComCat event with an origin time before 1900 (UTC): 1568-01-01 to 1899-12-29.",
+  "datetime": null,
+  "start_datetime": "1568-01-01T00:00:00.000Z",
+  "end_datetime": "1899-12-29T08:15:00.000Z",
+  "table:row_count": 642,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./pre-1900.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events before 1900, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 41726,
+   "file:checksum": "122062c26a73a2401360292f4aacae720290754b48b4c9c2430385dca513905660e3",
+   "table:row_count": 642,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events before 1900"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/pre-1900/pre-1900/pre-1900.json",
+   "type": "application/json",
+   "title": "ComCat events before 1900"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

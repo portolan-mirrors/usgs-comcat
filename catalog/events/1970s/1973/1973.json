@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1973",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.988,
+     -65.543
+    ],
+    [
+     179.967,
+     -65.543
+    ],
+    [
+     179.967,
+     86.019
+    ],
+    [
+     -179.988,
+     86.019
+    ],
+    [
+     -179.988,
+     -65.543
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.988,
+  -65.543,
+  179.967,
+  86.019
+ ],
+ "properties": {
+  "title": "ComCat events of 1973",
+  "description": "Every ComCat event with an origin time in 1973 (UTC): 1973-01-01 to 1973-12-31.",
+  "datetime": null,
+  "start_datetime": "1973-01-01T00:05:56.150Z",
+  "end_datetime": "1973-12-31T23:44:42.120Z",
+  "table:row_count": 10021,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1973.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1973, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 546631,
+   "file:checksum": "122067a284be036ddac34e78cefde9ed5602e289ca9078a01bcb74bf5740bbc2b051",
+   "table:row_count": 10021,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1970s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1970s/1973/1973.json",
+   "type": "application/json",
+   "title": "ComCat events of 1973"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

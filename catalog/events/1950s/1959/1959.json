@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1959",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.939,
+     -62.847
+    ],
+    [
+     179.995,
+     -62.847
+    ],
+    [
+     179.995,
+     84.035
+    ],
+    [
+     -179.939,
+     84.035
+    ],
+    [
+     -179.939,
+     -62.847
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.939,
+  -62.847,
+  179.995,
+  84.035
+ ],
+ "properties": {
+  "title": "ComCat events of 1959",
+  "description": "Every ComCat event with an origin time in 1959 (UTC): 1959-01-01 to 1959-12-31.",
+  "datetime": null,
+  "start_datetime": "1959-01-01T02:06:43.590Z",
+  "end_datetime": "1959-12-31T23:12:07.420Z",
+  "table:row_count": 1143,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1959.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1959, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 90603,
+   "file:checksum": "1220769c8d98723fa25d9a35b32f955e66f84130eb3cea3a2ff6b5e3f99f4cc56eb2",
+   "table:row_count": 1143,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1950s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1950s/1959/1959.json",
+   "type": "application/json",
+   "title": "ComCat events of 1959"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

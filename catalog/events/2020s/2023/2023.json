@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "2023",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.9987,
+     -65.8497
+    ],
+    [
+     179.9994,
+     -65.8497
+    ],
+    [
+     179.9994,
+     86.5939
+    ],
+    [
+     -179.9987,
+     86.5939
+    ],
+    [
+     -179.9987,
+     -65.8497
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.9987,
+  -65.8497,
+  179.9994,
+  86.5939
+ ],
+ "properties": {
+  "title": "ComCat events of 2023",
+  "description": "Every ComCat event with an origin time in 2023 (UTC): 2023-01-01 to 2023-12-31.",
+  "datetime": null,
+  "start_datetime": "2023-01-01T00:06:14.840Z",
+  "end_datetime": "2023-12-31T23:58:31.116Z",
+  "table:row_count": 151618,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./2023.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 2023, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 9481152,
+   "file:checksum": "1220004a9d6ec4cfe5479640146607b7d081060941da4182df846094836ab4628939",
+   "table:row_count": 151618,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 2020s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/2020s/2023/2023.json",
+   "type": "application/json",
+   "title": "ComCat events of 2023"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

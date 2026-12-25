@@ -1,97 +1,52 @@
-# Portolan Catalog Template
+# USGS ComCat global earthquake catalog: Portolan mirror
 
-A starting point for a [Portolan](https://www.portolan-sdi.org/) catalog whose
-metadata lives in git. Click **Use this template**, work through
-[SETUP.md](SETUP.md), and you have a repository whose CI validates every change
-before it publishes.
+A [Portolan](https://www.portolan-sdi.org/) catalog of the [ANSS Comprehensive Earthquake Catalog](https://earthquake.usgs.gov/data/comcat/) (ComCat), the U.S. Geological Survey's global catalog of earthquakes and other seismic events. Every event the [FDSN event web service](https://earthquake.usgs.gov/fdsnws/event/1/) serves, of every event type and review status, from the earliest historical entries to the last daily sync: one Hilbert-sorted GeoParquet per year of origin time, map tiles of the events of M2.5 and larger with magnitude, depth and review-status styles, and a stac-geoparquet item index with checksums.
 
-**`catalog/` is the published catalog.** Everything in it is published.
-Everything outside it never is. That boundary is the whole publish contract,
-and `tools/publish.py` has no flag or config key that widens it.
+- Catalog: <https://data.source.coop/portolan-mirrors/usgs-comcat/catalog.json>
+- Hosting page: <https://source.coop/portolan-mirrors/usgs-comcat>
+- Data browser: <https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/catalog.json>
+- Request: [portolan-data#113](https://github.com/portolan-sdi/portolan-data/issues/113)
+- Contact: nissim@radiant.earth
 
-## Three kinds of file
-
-| Kind | Where | Example |
+| Collection | What a row is | Source |
 |---|---|---|
-| Tracked and published | inside `catalog/` | STAC JSON, `README.md`, `AGENTS.md`, thumbnails, logos |
-| Tracked, never published | outside `catalog/` | `tools/`, `tests/`, `docs/`, this README, `catalog.publish.yaml` |
-| Neither | gitignored | GeoParquet, COGs, PMTiles, credentials |
+| `events` | one ComCat event (earthquake, explosion, quarry blast, ice quake and other types) with its preferred origin and magnitude | `query` of the [FDSN event web service](https://earthquake.usgs.gov/fdsnws/event/1/), GeoJSON and CSV |
 
-The data lives in object storage next to the published metadata. The
-repository references it by URL and never stores it.
+## Quick start
 
-## Layout
+Magnitude 6 and larger earthquakes per year, over every partition, with DuckDB:
 
-| Path | What it is |
-|---|---|
-| `catalog/` | The published tree, synced 1:1 to object storage |
-| `catalog.publish.yaml` | Where it publishes, and under what public URL |
-| `tools/publish.py` | The sync. Dry run by default |
-| `tools/upload_data.py` | The data upload. Dry run by default |
-| `tests/` | The gates CI runs on every pull request |
-| `docs/conformance.md` | Any validator finding this catalog accepts, and why |
-| `SETUP.md` | The checklist. Delete it when you are done |
-
-## Publish
-
-```bash
-python3 tools/publish.py            # dry run: what would change
-python3 tools/publish.py --confirm  # upload; needs AWS credentials
+```sql
+INSTALL httpfs; LOAD httpfs;
+SELECT year(time) AS year, count(*) AS m6_plus
+FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/usgs-comcat/events/*/*/*.parquet')
+WHERE mag >= 6 AND type = 'earthquake'
+GROUP BY ALL ORDER BY year;
 ```
 
-It never deletes. Removing a file from `catalog/` does not unpublish it, so
-delete the object yourself if that is what you meant.
+Event types, review status, magnitude types, and how events are revised and deleted are explained in [the collection agent guide](catalog/events/AGENTS.md).
 
-## Upload the data
+## License and credit
 
-The data is too large for git, so it lives outside `catalog/`.
-`tools/upload_data.py` carries it to the same bucket prefix. Set `data_dir` in
-`catalog.publish.yaml` to the directory that holds it.
+The [USGS copyrights and credits page](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) says: "USGS-authored or produced data and information are considered to be in the U.S. Public Domain." ComCat also carries events contributed by networks outside the USGS; the `net` and `sources` columns name them. The USGS asks for credit. Cite ComCat by its DOI:
 
-```bash
-python3 tools/upload_data.py            # dry run: what would change
-python3 tools/upload_data.py --confirm  # upload; needs AWS credentials
-```
+> U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: Various, https://doi.org/10.5066/F7MS3QZH.
 
-Both scripts share one set of rules. `upload_data.py` imports the sentinel
-guard, the content types, the change detection, and the upload pool from
-`publish.py`. It changes one thing, the directory it walks. Only the suffixes
-in its allow-list upload, so staged scratch files stay out of the bucket.
+The STAC `license` is `other`, with a `license` link to the copyright page, a `cite-as` link to the DOI, and the citation in `attribution` and `sci:citation`.
 
-## Test
+The code in this repository is under the license in [LICENSE](LICENSE).
 
-```bash
-python3 tests/run_all.py
-```
+## How this mirror stays current
 
-| Gate | What it checks |
-|---|---|
-| `test_setup.py` | Template placeholders are all edited, or all untouched |
-| `test_links.py` | Every relative link and asset href resolves |
-| `test_publish.py` | Nothing outside `catalog/` can be uploaded |
-| `test_upload_data.py` | Only staged files with an allowed suffix upload |
-| `test_stac_valid.py` | Valid STAC 1.1.0 and declared extensions, via `stac-node-validator` |
-| `test_conformance.py` | Portolan conformance, via `rashid` |
+ComCat changes every day: new events arrive, automatic solutions are reviewed, and events are revised, merged and deleted. On 2026-12-25 a `count` with `updatedafter` found 47,807 events added or updated in the previous 90 days, and 64 deleted in the previous 7. The [Sync workflow](.github/workflows/sync.yml) runs every day at 06:17 UTC with no person or agent involved:
 
-Both validator gates fail when their tools are absent. CI installs both.
-For local runs, install them first (Node.js 22.12.0 or newer is required):
+1. **Probe.** `tools/sync.py` sends one `count` request for events updated after the newest `updated` the mirror holds (`high_water` in [`tools/upstream.json`](tools/upstream.json)), deleted ones included. When the answer is 0 the run stops and uploads nothing.
+2. **Re-pull.** It fetches every event updated in the last 90 days with `updatedafter` and `includedeleted=true`, in time windows sized with `count` to stay under the API's 20,000-event cap. Re-pulling 90 days, not only the last day, means a failed run or a late revision is caught by a later run, and applying the same changes twice gives the same rows.
+3. **Apply.** It finds the year partitions that hold a revised, deleted or merged id (reading only the `id` column of the published partitions) or that receive a new event, downloads those, checks each against its `file:checksum`, removes deleted ids and ids merged into another event, writes the new versions of revised events, and rewrites only the partitions whose order-independent row hash changed. Its guards stop the run on an unknown `status`, an event without a time or position, or a partition that would be emptied.
+4. **Publish.** The rewritten partitions, the M2.5+ map tiles and the item index are uploaded with the portolan-mirrors org OIDC role (no stored secrets), then the metadata; a separate job commits the metadata and state to `main`.
 
-```bash
-python -m pip install 'rashid>=0.5.2,<0.6.0'
-npm install --global stac-node-validator@2.0.0
-```
+A manual run takes `force`, `window_days` (re-pull a longer window, for example after the schedule was off for more than 90 days) and `dry_run`. The mirror keeps the current state of ComCat only: it does not archive earlier versions of revised or deleted events. The [Docs check](.github/workflows/docs-check.yml) runs every documented query and claim check against the bucket each Saturday, runs rashid on the published catalog, compares the bucket with `main`, and opens an issue when any of them fails.
 
-## What this template does not decide
+## Working on it
 
-How a published catalog points back at the repository that maintains it. Three
-encodings are in use across real catalogs and none is standardized, so this
-template ships none of them rather than freezing one in by default. The
-tradeoffs are in
-[portolan-spec#145](https://github.com/portolan-sdi/portolan-spec/issues/145)
-and in the
-[git-backed catalogs guidance](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md).
-
-## License
-
-Apache-2.0, covering the tooling in this repository. The data you catalog
-carries its own license, which belongs in `catalog/README.md`.
+See [AGENTS.md](AGENTS.md) for the generators, the rebuild commands and the publish path, and [docs/conformance.md](docs/conformance.md) for the validator gate.

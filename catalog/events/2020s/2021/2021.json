@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "2021",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.9985,
+     -65.4366
+    ],
+    [
+     179.9993,
+     -65.4366
+    ],
+    [
+     179.9993,
+     87.3752
+    ],
+    [
+     -179.9985,
+     87.3752
+    ],
+    [
+     -179.9985,
+     -65.4366
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.9985,
+  -65.4366,
+  179.9993,
+  87.3752
+ ],
+ "properties": {
+  "title": "ComCat events of 2021",
+  "description": "Every ComCat event with an origin time in 2021 (UTC): 2021-01-01 to 2021-12-31.",
+  "datetime": null,
+  "start_datetime": "2021-01-01T00:01:39.400Z",
+  "end_datetime": "2021-12-31T23:58:46.306Z",
+  "table:row_count": 163469,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./2021.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 2021, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 9904679,
+   "file:checksum": "12201dd140d6a97c1d3d7bec4b2ce53c4f241dbbc9ec5800477d8acf53d36e66d69b",
+   "table:row_count": 163469,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 2020s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/2020s/2021/2021.json",
+   "type": "application/json",
+   "title": "ComCat events of 2021"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

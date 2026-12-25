@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1908",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -155.02,
+     -53.96
+    ],
+    [
+     151.05,
+     -53.96
+    ],
+    [
+     151.05,
+     82.635
+    ],
+    [
+     -155.02,
+     82.635
+    ],
+    [
+     -155.02,
+     -53.96
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -155.02,
+  -53.96,
+  151.05,
+  82.635
+ ],
+ "properties": {
+  "title": "ComCat events of 1908",
+  "description": "Every ComCat event with an origin time in 1908 (UTC): 1908-01-11 to 1908-12-28.",
+  "datetime": null,
+  "start_datetime": "1908-01-11T03:34:36.180Z",
+  "end_datetime": "1908-12-28T04:20:27.550Z",
+  "table:row_count": 55,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1908.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1908, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 11961,
+   "file:checksum": "1220737756ebe08bbff8ad6cabc1c7354742f76d6ae8066949ae60c1a2ea5d44c6f8",
+   "table:row_count": 55,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1900s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1900s/1908/1908.json",
+   "type": "application/json",
+   "title": "ComCat events of 1908"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

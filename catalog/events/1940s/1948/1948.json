@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1948",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.847,
+     -64.912
+    ],
+    [
+     179.762,
+     -64.912
+    ],
+    [
+     179.762,
+     85.011
+    ],
+    [
+     -179.847,
+     85.011
+    ],
+    [
+     -179.847,
+     -64.912
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.847,
+  -64.912,
+  179.762,
+  85.011
+ ],
+ "properties": {
+  "title": "ComCat events of 1948",
+  "description": "Every ComCat event with an origin time in 1948 (UTC): 1948-01-01 to 1948-12-31.",
+  "datetime": null,
+  "start_datetime": "1948-01-01T06:06:38.030Z",
+  "end_datetime": "1948-12-31T23:39:58.650Z",
+  "table:row_count": 999,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1948.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1948, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 78372,
+   "file:checksum": "1220225bd076541f6fece3300d9f10d761ea9e548812565ae92c072df226570c6973",
+   "table:row_count": 999,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1940s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1940s/1948/1948.json",
+   "type": "application/json",
+   "title": "ComCat events of 1948"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

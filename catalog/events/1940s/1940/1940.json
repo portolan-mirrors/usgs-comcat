@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1940",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.941,
+     -58.736
+    ],
+    [
+     179.853,
+     -58.736
+    ],
+    [
+     179.853,
+     75.7
+    ],
+    [
+     -179.941,
+     75.7
+    ],
+    [
+     -179.941,
+     -58.736
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.941,
+  -58.736,
+  179.853,
+  75.7
+ ],
+ "properties": {
+  "title": "ComCat events of 1940",
+  "description": "Every ComCat event with an origin time in 1940 (UTC): 1940-01-01 to 1940-12-30.",
+  "datetime": null,
+  "start_datetime": "1940-01-01T12:15:13.340Z",
+  "end_datetime": "1940-12-30T20:51:36.720Z",
+  "table:row_count": 648,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1940.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1940, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 55830,
+   "file:checksum": "12202f633bcc65df34766f63466502d33d6b8ca23eb81294290a98a9e498299a907e",
+   "table:row_count": 648,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1940s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1940s/1940/1940.json",
+   "type": "application/json",
+   "title": "ComCat events of 1940"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

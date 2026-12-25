@@ -1,0 +1,77 @@
+name: Docs check
+
+# Run every documented query and claim check in catalog/**/*.md against the
+# published bucket, run rashid on the published catalog, and check that the
+# bucket matches main. Weekly on Saturday, hours after that day's sync, and
+# on demand. A failure opens (or
+# comments on) one issue. sync.yml keeps this schedule enabled.
+
+on:
+  schedule:
+    - cron: "23 14 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Install the checkers
+        run: python -m pip install -r requirements.txt 'rashid>=0.5.2,<0.6.0'
+
+      - name: Documented queries and claim checks, live bucket
+        run: python3 tests/test_queries.py
+
+      - name: rashid on the published catalog
+        run: rashid check https://data.source.coop/portolan-mirrors/usgs-comcat/catalog.json --no-data
+
+      - name: Bucket matches main
+        run: python3 tools/check_sync.py
+
+  report:
+    needs: docs
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the docs check issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Docs check failed"
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number,title \
+                --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          body="The weekly docs check failed: $RUN"
+          if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi
+
+  close:
+    needs: docs
+    if: success()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Close the docs check issue when the checks pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Docs check failed"
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number,title \
+                --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ -n "$n" ]; then gh issue close "$n" --repo "$GITHUB_REPOSITORY" --comment "The docs check passes again."; fi

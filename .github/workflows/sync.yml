@@ -1,0 +1,248 @@
+name: Sync
+
+# Keeps the mirror in step with ComCat. See "How this mirror stays current"
+# in README.md and the docstring of tools/sync.py.
+#
+# sync:   one `count` request for events updated since the newest update the
+#         mirror holds. When there are any, it re-pulls every event updated
+#         in the last 90 days (deleted ones included), applies them to the
+#         year partitions that hold or receive a changed id, rewrites only
+#         the partitions whose rows changed, rebuilds the M2.5+ tiles and the
+#         item index, and publishes data then metadata with the org-wide
+#         OIDC role. A quiet run does nothing.
+# commit: a separate job with contents: write and no cloud credentials
+#         commits the regenerated metadata and the two state files.
+# report: opens or comments on one issue when a run fails.
+
+on:
+  schedule:
+    # ComCat changes all day; once a day is the cadence the issue asks for
+    # and keeps the upload to the current year's partition and the tiles.
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Re-pull and apply even if the probe finds nothing new"
+        type: boolean
+        default: false
+      window_days:
+        description: "Days of updates to re-pull (default: tools/upstream.json, 90)"
+        type: string
+        default: ""
+      dry_run:
+        description: "Report what would be re-pulled and stop before fetching"
+        type: boolean
+        default: false
+
+# One writer at a time: a sync never overlaps a metadata publish. A dry run
+# writes nothing, so it waits in its own group and can never cancel a queued
+# publish (GitHub keeps one pending run per group and cancels the older).
+concurrency:
+  group: ${{ inputs.dry_run && 'sync-dry-run' || 'publish' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      id-token: write
+      actions: write
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+      sha: ${{ steps.base.outputs.sha }}
+    steps:
+      # The branch tip when the job starts, not the event's commit, so a
+      # re-run or a queued sync sees every commit that landed before it,
+      # including an earlier sync's.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+
+      - name: Record the commit this run builds on
+        id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      # GitHub disables a schedule after 60 days with no repository activity.
+      # Daily sync commits keep it alive; re-enabling through
+      # the API covers a long pause upstream.
+      - name: Keep the schedules alive
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow enable sync.yml --repo "${{ github.repository }}"
+          gh workflow enable docs-check.yml --repo "${{ github.repository }}"
+
+      - name: Install the gates and the publisher
+        run: |
+          python -m pip install -r requirements.txt pyflakes 'rashid>=0.5.2,<0.6.0'
+          npm install --global stac-node-validator@2.0.0
+
+      - name: Probe
+        id: probe
+        env:
+          WINDOW_DAYS: ${{ inputs.window_days }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          # Without pipefail a failing probe would pass through tee as a
+          # quiet day, and the report job would never run.
+          set -o pipefail
+          args=(--work "$RUNNER_TEMP/work" --dry-run)
+          if [ -n "$WINDOW_DAYS" ]; then args+=(--window-days "$WINDOW_DAYS"); fi
+          if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          python3 tools/sync.py "${args[@]}" | tee "$RUNNER_TEMP/probe.txt"
+          if grep -q '^dry run: would' "$RUNNER_TEMP/probe.txt"; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install the build tools
+        if: steps.probe.outputs.due == 'true' && inputs.dry_run != true
+        run: |
+          python -m pip install uv && uv tool install --python 3.12 geoparquet-io==1.8.0
+          sudo apt-get update -q && sudo apt-get install -y -q build-essential libsqlite3-dev zlib1g-dev
+          # v2.82.0 has no tag upstream (the newest tag is 2.79.0); pin its commit.
+          git clone -q https://github.com/felt/tippecanoe /tmp/tippecanoe
+          git -C /tmp/tippecanoe checkout -q a888304b19cf1ed144341a8218a9421f47248d4e
+          grep -q '"v2.82.0"' /tmp/tippecanoe/version.hpp
+          make -C /tmp/tippecanoe -j4 tippecanoe && sudo cp /tmp/tippecanoe/tippecanoe /usr/local/bin/
+
+      - name: Re-pull, and rebuild what changed
+        id: sync
+        if: steps.probe.outputs.due == 'true' && inputs.dry_run != true
+        env:
+          FORCE: ${{ inputs.force }}
+          WINDOW_DAYS: ${{ inputs.window_days }}
+        run: |
+          args=(--work "$RUNNER_TEMP/work" --memory 9GB)
+          if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          if [ -n "$WINDOW_DAYS" ]; then args+=(--window-days "$WINDOW_DAYS"); fi
+          python3 tools/sync.py "${args[@]}"
+
+      # The rebuilt files are read locally; the documented queries that name
+      # files the run did not rebuild read the bucket.
+      - name: Gate the regenerated catalog
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          CI_LIGHT: "1"
+        run: |
+          python3 tests/run_all.py
+          LAYOUT_DATA_DIR="$RUNNER_TEMP/work/stage-data" LAYOUT_PARTIAL=1 python3 tests/test_layout.py
+          QUERY_DATA_DIR="$RUNNER_TEMP/work/publish" python3 tests/test_queries.py
+
+      # Saved before any upload, so a run that fails part-way still leaves the
+      # metadata it was publishing.
+      - name: Save the metadata for the commit job and for recovery
+        if: steps.sync.outputs.changed == 'true' || steps.sync.outputs.changed == 'state'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: synced-metadata
+          path: |
+            catalog/
+            tools/upstream.json
+            tools/build_report.json
+
+      # Only main publishes. GitHub compares strings in `if:` without case,
+      # so the check is in the shell.
+      - name: Refuse to publish from a branch
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "sync publishes only from main, not $GITHUB_REF"; exit 1
+          fi
+
+      # The checked-in config publishes through data.source.coop with the
+      # maintainer's Source Cooperative login. CI writes the same objects
+      # through the bucket behind it, with the org-wide role.
+      - name: Point the publisher at the bucket behind Source Cooperative
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          sed -i 's#^write_prefix: .*#write_prefix: s3://us-west-2.opendata.source.coop/portolan-mirrors/usgs-comcat#' catalog.publish.yaml
+          sed -i '/^profile:/d' catalog.publish.yaml
+
+      - name: Assume the Source Cooperative write role
+        if: steps.sync.outputs.changed == 'true'
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: arn:aws:iam::939788573396:role/source-coop-portolan-mirrors
+          role-session-name: ${{ github.event.repository.name }}-${{ github.run_id }}
+          aws-region: us-west-2
+
+      # The new data first, then the metadata that points at it. --force: a
+      # rebuilt file can keep its size, and the uploader skips a multipart
+      # object of unchanged size.
+      - name: Upload the data
+        if: steps.sync.outputs.changed == 'true'
+        run: python3 tools/upload_data.py --confirm --force --data-dir "$RUNNER_TEMP/work/stage-data"
+
+      - name: Publish the metadata
+        if: steps.sync.outputs.changed == 'true'
+        run: python3 tools/publish.py --confirm
+
+  commit:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true' || needs.sync.outputs.changed == 'state'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # The commit the sync built on, so the artifact's catalog/ replaces
+      # only what the sync saw; then rebase onto main. Full history, so the
+      # rebase works.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.sync.outputs.sha }}
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: synced-metadata
+
+      - name: Commit the synced metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog tools/upstream.json tools/build_report.json
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          hw=$(python3 -c "import json; print(json.load(open('tools/upstream.json'))['high_water'])")
+          git commit -m "chore(sync): apply ComCat changes up to $hw"
+          # main may have moved during the run; put the sync commit on top of
+          # it. A conflict means someone edited a generated file by hand: the
+          # job fails and the saved metadata stays on the run page.
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+  report:
+    needs: [sync, commit]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the sync failure issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Sync failed"
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number,title \
+                --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          body="The sync run failed: $RUN. A build guard failure means the API returned something the mirror does not expect (a new status value, an event without a time or position, a partition that would be emptied, a base partition whose checksum moved): read the guard message, adapt tools/build_data.py or tools/sync.py, then run Sync by hand. Re-pulled windows cover 90 days, so a failure shorter than that loses nothing."
+          if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi

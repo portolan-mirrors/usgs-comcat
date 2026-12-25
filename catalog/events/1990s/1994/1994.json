@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1994",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.998,
+     -65.272
+    ],
+    [
+     179.992,
+     -65.272
+    ],
+    [
+     179.992,
+     86.002
+    ],
+    [
+     -179.998,
+     86.002
+    ],
+    [
+     -179.998,
+     -65.272
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.998,
+  -65.272,
+  179.992,
+  86.002
+ ],
+ "properties": {
+  "title": "ComCat events of 1994",
+  "description": "Every ComCat event with an origin time in 1994 (UTC): 1994-01-01 to 1994-12-31.",
+  "datetime": null,
+  "start_datetime": "1994-01-01T00:15:32.100Z",
+  "end_datetime": "1994-12-31T23:49:25.570Z",
+  "table:row_count": 73292,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1994.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1994, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 3847853,
+   "file:checksum": "1220325d068e81852d43062383e43d6436ef02d76c22e3b12ca92e5b83c6ee90b3b8",
+   "table:row_count": 73292,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1990s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1990s/1994/1994.json",
+   "type": "application/json",
+   "title": "ComCat events of 1994"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

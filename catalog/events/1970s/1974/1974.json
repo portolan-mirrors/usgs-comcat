@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1974",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.916,
+     -70.518
+    ],
+    [
+     179.992,
+     -70.518
+    ],
+    [
+     179.992,
+     79.861
+    ],
+    [
+     -179.916,
+     79.861
+    ],
+    [
+     -179.916,
+     -70.518
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.916,
+  -70.518,
+  179.992,
+  79.861
+ ],
+ "properties": {
+  "title": "ComCat events of 1974",
+  "description": "Every ComCat event with an origin time in 1974 (UTC): 1974-01-01 to 1974-12-31.",
+  "datetime": null,
+  "start_datetime": "1974-01-01T03:22:53.660Z",
+  "end_datetime": "1974-12-31T23:59:23.430Z",
+  "table:row_count": 15161,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1974.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1974, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 807795,
+   "file:checksum": "1220c40aab52d105c770d11af29802817841ff1ba85e8551a9e86e3c5b118f2ac632",
+   "table:row_count": 15161,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1970s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1970s/1974/1974.json",
+   "type": "application/json",
+   "title": "ComCat events of 1974"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

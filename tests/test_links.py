@@ -77,6 +77,11 @@ for path in documents:
         href = link.get("href", "")
         if not href or is_remote(href):
             continue
+        # A rel:pmtiles link points at the same archive as the PMTiles asset,
+        # which lives in object storage, so CI_LIGHT exempts it the same way.
+        if link.get("rel") == "pmtiles" and is_unpublished_data(href):
+            skipped += 1
+            continue
         checked += 1
         if not (path.parent / href).resolve().exists():
             errors.append(

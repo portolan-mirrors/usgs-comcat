@@ -1,0 +1,127 @@
+{
+ "type": "Catalog",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+ ],
+ "id": "events-1930s",
+ "title": "ComCat events of the 1930s",
+ "description": "The ComCat partitions of the 1930s, one item per year; each item's `data` asset is a GeoParquet of the events. The columns, the recipes and the quirks are in the [collection agent guide](../AGENTS.md).",
+ "updated": "2026-12-25T06:16:00Z",
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1930s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1930s"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "ComCat events of the 1930s README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "ComCat events of the 1930s agent guide"
+  },
+  {
+   "rel": "item",
+   "href": "./1930/1930.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1930"
+  },
+  {
+   "rel": "item",
+   "href": "./1931/1931.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1931"
+  },
+  {
+   "rel": "item",
+   "href": "./1932/1932.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1932"
+  },
+  {
+   "rel": "item",
+   "href": "./1933/1933.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1933"
+  },
+  {
+   "rel": "item",
+   "href": "./1934/1934.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1934"
+  },
+  {
+   "rel": "item",
+   "href": "./1935/1935.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1935"
+  },
+  {
+   "rel": "item",
+   "href": "./1936/1936.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1936"
+  },
+  {
+   "rel": "item",
+   "href": "./1937/1937.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1937"
+  },
+  {
+   "rel": "item",
+   "href": "./1938/1938.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1938"
+  },
+  {
+   "rel": "item",
+   "href": "./1939/1939.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1939"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1930s/catalog.json",
+   "type": "text/html",
+   "title": "ComCat events of the 1930s in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/usgs-comcat",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/usgs-comcat/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/usgs-comcat",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ]
+}

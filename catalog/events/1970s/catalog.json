@@ -1,0 +1,127 @@
+{
+ "type": "Catalog",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+ ],
+ "id": "events-1970s",
+ "title": "ComCat events of the 1970s",
+ "description": "The ComCat partitions of the 1970s, one item per year; each item's `data` asset is a GeoParquet of the events. The columns, the recipes and the quirks are in the [collection agent guide](../AGENTS.md).",
+ "updated": "2026-12-25T06:16:00Z",
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1970s/catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1970s"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "ComCat events of the 1970s README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "ComCat events of the 1970s agent guide"
+  },
+  {
+   "rel": "item",
+   "href": "./1970/1970.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1970"
+  },
+  {
+   "rel": "item",
+   "href": "./1971/1971.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1971"
+  },
+  {
+   "rel": "item",
+   "href": "./1972/1972.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1972"
+  },
+  {
+   "rel": "item",
+   "href": "./1973/1973.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1973"
+  },
+  {
+   "rel": "item",
+   "href": "./1974/1974.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1974"
+  },
+  {
+   "rel": "item",
+   "href": "./1975/1975.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1975"
+  },
+  {
+   "rel": "item",
+   "href": "./1976/1976.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1976"
+  },
+  {
+   "rel": "item",
+   "href": "./1977/1977.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1977"
+  },
+  {
+   "rel": "item",
+   "href": "./1978/1978.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1978"
+  },
+  {
+   "rel": "item",
+   "href": "./1979/1979.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 1979"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1970s/catalog.json",
+   "type": "text/html",
+   "title": "ComCat events of the 1970s in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/usgs-comcat",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/usgs-comcat/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/usgs-comcat",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1924",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.263,
+     -56.191
+    ],
+    [
+     178.155,
+     -56.191
+    ],
+    [
+     178.155,
+     73.285
+    ],
+    [
+     -179.263,
+     73.285
+    ],
+    [
+     -179.263,
+     -56.191
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.263,
+  -56.191,
+  178.155,
+  73.285
+ ],
+ "properties": {
+  "title": "ComCat events of 1924",
+  "description": "Every ComCat event with an origin time in 1924 (UTC): 1924-01-01 to 1924-12-28.",
+  "datetime": null,
+  "start_datetime": "1924-01-01T03:05:00.000Z",
+  "end_datetime": "1924-12-28T22:55:12.420Z",
+  "table:row_count": 186,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1924.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1924, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 21095,
+   "file:checksum": "122031479f3335de311ab20f9ff248ec0de3d9a60ce054a6780193ab3bec8d9c860d",
+   "table:row_count": 186,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1920s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1920s/1924/1924.json",
+   "type": "application/json",
+   "title": "ComCat events of 1924"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

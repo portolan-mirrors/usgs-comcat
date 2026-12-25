@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1989",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.993,
+     -70.333
+    ],
+    [
+     179.998,
+     -70.333
+    ],
+    [
+     179.998,
+     87.161
+    ],
+    [
+     -179.993,
+     87.161
+    ],
+    [
+     -179.993,
+     -70.333
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.993,
+  -70.333,
+  179.998,
+  87.161
+ ],
+ "properties": {
+  "title": "ComCat events of 1989",
+  "description": "Every ComCat event with an origin time in 1989 (UTC): 1989-01-01 to 1989-12-31.",
+  "datetime": null,
+  "start_datetime": "1989-01-01T00:04:31.330Z",
+  "end_datetime": "1989-12-31T23:59:09.760Z",
+  "table:row_count": 62202,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1989.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1989, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 3273445,
+   "file:checksum": "1220fe5cdd455cf34a4d97596da8ec2c599b42dfa58f95fec323d80de140c90fdc3a",
+   "table:row_count": 62202,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1980s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1980s/1989/1989.json",
+   "type": "application/json",
+   "title": "ComCat events of 1989"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1928",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.369,
+     -61.462
+    ],
+    [
+     179.642,
+     -61.462
+    ],
+    [
+     179.642,
+     70.396
+    ],
+    [
+     -179.369,
+     70.396
+    ],
+    [
+     -179.369,
+     -61.462
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.369,
+  -61.462,
+  179.642,
+  70.396
+ ],
+ "properties": {
+  "title": "ComCat events of 1928",
+  "description": "Every ComCat event with an origin time in 1928 (UTC): 1928-01-01 to 1928-12-28.",
+  "datetime": null,
+  "start_datetime": "1928-01-01T07:17:05.590Z",
+  "end_datetime": "1928-12-28T14:19:43.260Z",
+  "table:row_count": 357,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1928.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1928, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 31277,
+   "file:checksum": "122032e5f170a588c50bdfc151d02656a6ec637470ffe8aa466950d4f36df4e74323",
+   "table:row_count": 357,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1920s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1920s/1928/1928.json",
+   "type": "application/json",
+   "title": "ComCat events of 1928"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

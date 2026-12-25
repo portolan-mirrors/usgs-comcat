@@ -1,32 +1,21 @@
-# Example Catalog
+# USGS ComCat global earthquake catalog
 
-TODO(setup): replace this file. It is the front door to the published catalog,
-the page people land on at the public base URL. It is not the same document as
-the README in the repository root, which is never published.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/catalog.json) · [Source repository](https://github.com/portolan-mirrors/usgs-comcat) · [Report a problem](https://github.com/portolan-mirrors/usgs-comcat/issues) · [Hosting repository](https://source.coop/portolan-mirrors/usgs-comcat)
 
-## What is here
+A Portolan mirror of the [ANSS Comprehensive Earthquake Catalog](https://earthquake.usgs.gov/data/comcat/) (ComCat), the USGS's global catalog of earthquakes and other seismic events, paged from the [FDSN event web service](https://earthquake.usgs.gov/fdsnws/event/1/). Every event the API serves is here as one queryable table, partitioned by year, so "how many M6+ earthquakes per year?" is one query instead of hundreds of API pages.
 
-TODO(setup): the datasets, in one paragraph. Say what each collection covers,
-the area and the time range, and what a reader can do with it.
+| Collection | Id | Events at the last build | Origin times |
+|---|---|---|---|
+| [ANSS Comprehensive Earthquake Catalog (ComCat) events](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/collection.json) ([README](events/README.md)) | `events` | 4,936,250 | 1568-01-01 to 2026-12-25 |
+
+The current count is `table:row_count` in the collection, regenerated at every sync. Start with the [agent guide](AGENTS.md).
 
 ## License
 
-TODO(setup): the SPDX identifier, or `other` with a link to the terms. Say who
-holds the rights and what a reuser has to attribute.
+"USGS-authored or produced data and information are considered to be in the U.S. Public Domain" ([USGS copyrights and credits](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)). Cite the catalog as:
 
-## Provenance
+> U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: Various, https://doi.org/10.5066/F7MS3QZH.
 
-TODO(setup): where the data came from. Say whether this catalog is the official
-publication from the producing organization, or a mirror of someone else's data.
-If it is a mirror, link the upstream and say how often it syncs.
+## How this mirror stays current
 
-## Access
-
-TODO(setup): one query someone can run without downloading anything, against a
-real published file. Run it before you paste it.
-
-```sql
--- Example shape. Replace the URL and the columns with your own.
-INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
-SELECT count(*) FROM 'https://example.invalid/prefix/collection/data.parquet';
-```
+A [scheduled workflow](https://github.com/portolan-mirrors/usgs-comcat/blob/main/.github/workflows/sync.yml) runs every day. It asks the API whether any event changed since the newest update the mirror holds, re-pulls every event updated in the last 90 days (deleted ones included), applies the changes, and rewrites only the year partitions whose rows changed. See the [repository README](https://github.com/portolan-mirrors/usgs-comcat#how-this-mirror-stays-current).

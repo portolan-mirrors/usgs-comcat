@@ -1,0 +1,110 @@
+{
+ "version": 8,
+ "name": "ComCat: Magnitude",
+ "metadata": {
+  "portolan:collection": "events",
+  "description": "Every event of M2.5 or larger, coloured and sized by its preferred magnitude; the largest events show from zoom 0, smaller ones as you zoom in."
+ },
+ "sources": {
+  "events": {
+   "type": "vector",
+   "url": "pmtiles://../events.pmtiles",
+   "attribution": "USGS ANSS ComCat"
+  }
+ },
+ "layers": [
+  {
+   "id": "magnitude-circles",
+   "type": "circle",
+   "source": "events",
+   "source-layer": "events",
+   "layout": {
+    "circle-sort-key": [
+     "get",
+     "mag"
+    ]
+   },
+   "paint": {
+    "circle-color": [
+     "step",
+     [
+      "get",
+      "mag"
+     ],
+     "#ffe08a",
+     4.0,
+     "#fdae61",
+     5.0,
+     "#f46d43",
+     6.0,
+     "#d73027",
+     7.0,
+     "#7f0000"
+    ],
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     0,
+     [
+      "interpolate",
+      [
+       "linear"
+      ],
+      [
+       "get",
+       "mag"
+      ],
+      2.5,
+      0.6,
+      6,
+      2.5,
+      9,
+      7
+     ],
+     6,
+     [
+      "interpolate",
+      [
+       "linear"
+      ],
+      [
+       "get",
+       "mag"
+      ],
+      2.5,
+      1.5,
+      6,
+      6,
+      9,
+      16
+     ],
+     10,
+     [
+      "interpolate",
+      [
+       "linear"
+      ],
+      [
+       "get",
+       "mag"
+      ],
+      2.5,
+      3,
+      6,
+      10,
+      9,
+      24
+     ]
+    ],
+    "circle-opacity": 0.8,
+    "circle-stroke-color": "rgba(40,40,40,0.6)",
+    "circle-stroke-width": 0.4
+   }
+  }
+ ]
+}

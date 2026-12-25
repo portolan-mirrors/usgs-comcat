@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "2017",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.9953,
+     -64.9926
+    ],
+    [
+     179.9983,
+     -64.9926
+    ],
+    [
+     179.9983,
+     86.9964
+    ],
+    [
+     -179.9953,
+     86.9964
+    ],
+    [
+     -179.9953,
+     -64.9926
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.9953,
+  -64.9926,
+  179.9983,
+  86.9964
+ ],
+ "properties": {
+  "title": "ComCat events of 2017",
+  "description": "Every ComCat event with an origin time in 2017 (UTC): 2017-01-01 to 2017-12-31.",
+  "datetime": null,
+  "start_datetime": "2017-01-01T00:04:06.480Z",
+  "end_datetime": "2017-12-31T23:48:50.980Z",
+  "table:row_count": 134274,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./2017.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 2017, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 8070417,
+   "file:checksum": "12202ef620eb43194d9ed8d28994140ab9d8c4d28d02d3490e18749e8a594c5a48dd",
+   "table:row_count": 134274,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 2010s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/2010s/2017/2017.json",
+   "type": "application/json",
+   "title": "ComCat events of 2017"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

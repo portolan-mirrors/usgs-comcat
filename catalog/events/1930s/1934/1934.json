@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1934",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.803,
+     -57.621
+    ],
+    [
+     179.608,
+     -57.621
+    ],
+    [
+     179.608,
+     72.99
+    ],
+    [
+     -179.803,
+     72.99
+    ],
+    [
+     -179.803,
+     -57.621
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.803,
+  -57.621,
+  179.608,
+  72.99
+ ],
+ "properties": {
+  "title": "ComCat events of 1934",
+  "description": "Every ComCat event with an origin time in 1934 (UTC): 1934-01-01 to 1934-12-31.",
+  "datetime": null,
+  "start_datetime": "1934-01-01T04:54:28.750Z",
+  "end_datetime": "1934-12-31T22:33:44.320Z",
+  "table:row_count": 1001,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1934.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1934, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 79808,
+   "file:checksum": "1220080cff59c289cfea9155a56e7ab52a13bc5d8a218917a3139b7823f1bb3a0ebc",
+   "table:row_count": 1001,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1930s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1930s/1934/1934.json",
+   "type": "application/json",
+   "title": "ComCat events of 1934"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}

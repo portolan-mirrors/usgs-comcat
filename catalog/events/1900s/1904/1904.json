@@ -1,0 +1,99 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "1904",
+ "collection": "events",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -175.615,
+     -42.185
+    ],
+    [
+     176.917,
+     -42.185
+    ],
+    [
+     176.917,
+     63.79
+    ],
+    [
+     -175.615,
+     63.79
+    ],
+    [
+     -175.615,
+     -42.185
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -175.615,
+  -42.185,
+  176.917,
+  63.79
+ ],
+ "properties": {
+  "title": "ComCat events of 1904",
+  "description": "Every ComCat event with an origin time in 1904 (UTC): 1904-01-20 to 1904-12-20.",
+  "datetime": null,
+  "start_datetime": "1904-01-20T02:10:00.000Z",
+  "end_datetime": "1904-12-20T05:44:20.440Z",
+  "table:row_count": 52,
+  "updated": "2026-12-25T06:16:00Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./1904.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "ComCat events of 1904, GeoParquet",
+   "description": "One row per event, Hilbert-sorted; columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 11390,
+   "file:checksum": "1220e1cd85bb771aaa7916ec0f01dd7d61f8ae4fc5bbff98f47a069018509f1d734f",
+   "table:row_count": 52,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../../catalog.json",
+   "type": "application/json",
+   "title": "USGS ComCat global earthquake catalog"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "ComCat events of the 1900s"
+  },
+  {
+   "rel": "collection",
+   "href": "../../collection.json",
+   "type": "application/json",
+   "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-comcat/events/1900s/1904/1904.json",
+   "type": "application/json",
+   "title": "ComCat events of 1904"
+  },
+  {
+   "rel": "via",
+   "href": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "type": "text/html",
+   "title": "USGS FDSN event web service (original source)"
+  }
+ ]
+}
