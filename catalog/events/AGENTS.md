@@ -15,7 +15,7 @@ Coordinates are WGS 84 longitude and latitude (OGC:CRS84) in a 2D point `geometr
 
 Every query here was run against the published files.
 
-Magnitude 6 and larger earthquakes per year, the query the [mirror request](https://github.com/portolan-sdi/portolan-data/issues/113) asked for. On 2026-12-25 its count for every one of the 128 partitions equalled the API's `count?minmagnitude=6&eventtype=earthquake` for the same year, 14,652 events in all.
+Magnitude 6 and larger earthquakes per year, the query the [mirror request](https://github.com/portolan-sdi/portolan-data/issues/113) asked for. When the mirror was first built, its count for every partition equalled the API's `count?minmagnitude=6&eventtype=earthquake` for the same year.
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -57,6 +57,15 @@ FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/usgs-com
 GROUP BY ALL ORDER BY events DESC;
 ```
 
+Where small events come from: the events below M2.5 by preferred network. Regional networks with dense stations (for example `ci`, `nc`, `ak`) hold most of them, so a map of small events shows mostly where those networks record:
+
+```sql
+INSTALL httpfs; LOAD httpfs;
+SELECT net, count(*) FILTER (WHERE mag < 2.5) AS below_m25, count(*) AS events
+FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/usgs-comcat/events/*/*/*.parquet')
+GROUP BY ALL ORDER BY below_m25 DESC LIMIT 10;
+```
+
 ComCat events matched to the deadliest recent earthquakes in the [NOAA NCEI Global Significant Earthquake Database](https://data.source.coop/portolan-mirrors/ncei-hazards/earthquakes/collection.json) (another Portolan mirror). There is no shared key: match on origin time within two minutes and epicenters within 100 km.
 
 ```sql
@@ -77,7 +86,7 @@ ORDER BY n.deathsTotal DESC NULLS LAST LIMIT 10;
 
 `type` is the "Type of seismic event" (event terms). Most rows are `earthquake`; the others include `quarry blast`, `explosion`, `ice quake`, `mining explosion`, `nuclear explosion`, `sonic boom`, `landslide` and more, as the type count above shows. The API's `eventtype=earthquake` "will filter non-earthquake events" ([API docs](https://earthquake.usgs.gov/fdsnws/event/1/)); `type = 'earthquake'` is the same filter here.
 
-- Filter on `type` before counting seismicity. Quarry blasts and explosions cluster near mines and test sites and inflate small-magnitude counts there.
+- Filter on `type` before counting seismicity; the type count above shows how many rows are explosions, blasts and other non-earthquakes.
 - The values are copied unchanged, and a few spellings vary in case or form (`ice quake` and `Ice Quake`, `landslide` and `Landslide`, `sonic boom` and `sonicboom`). Compare with `lower(type)`, and check the type count above for variants before you filter on a non-earthquake type.
 
 <!-- claim: no type outside these spellings of the earthquake type exists that lower() would turn into 'earthquake'
@@ -152,7 +161,7 @@ The event terms page: the depth "may be relative to the WGS84 geoid, mean sea-le
 
 `id` is "the current preferred id for the event, and may change over time" (event terms). Do not store it as a permanent key without also storing `ids`.
 
-- A few events that the API serves as events of their own also appear in the `ids` list of another event (42 on 2026-12-25). They are kept, because the API returns both; check for them before you join on `ids`:
+- A few events that the API serves as events of their own also appear in the `ids` list of another event. They are kept, because the API returns both; this query lists them, so check for them before you join on `ids`:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -171,10 +180,10 @@ SELECT id FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirror
 
 ## Revisions and deletions
 
-ComCat is a live catalog. Events are added, reviewed, re-located, re-magnituded, merged with solutions from other networks (the preferred `id` can change; the old ids stay in `ids`) and deleted. On 2026-12-25 a `count` with `updatedafter` found 47,807 events added or updated in the previous 90 days, 137 of them with an origin time before 2000 and 127 before 1980. `updated` is the "Time when the event was most recently updated".
+ComCat is a live catalog. Events are added, reviewed, re-located, re-magnituded, merged with solutions from other networks (the preferred `id` can change; the old ids stay in `ids`) and deleted. Revisions reach old events too: `https://earthquake.usgs.gov/fdsnws/event/1/count?starttime=1000-01-01&endtime=1979-12-31T23:59:59&updatedafter=<a date 90 days ago>` counts the events before 1980 updated since that date. `updated` is the "Time when the event was most recently updated".
 
 - The API reports a deleted event only when asked with `includedeleted`: "Deleted events otherwise return the HTTP status 409 Conflict" ([API docs](https://earthquake.usgs.gov/fdsnws/event/1/)). An id merged into another event comes back from the same query with no `status`.
-- The daily sync re-pulls every event updated in the last 90 days (`updatedafter`, `includedeleted=true`), removes deleted and merged ids, replaces revised events, and rewrites only the year partitions whose rows changed. Old years change too, as the counts above show. The newest update the mirror holds is `comcat:high_water` in [collection.json](collection.json), and `updated` on each item is the last sync that rewrote it.
+- The daily sync re-pulls every event updated in the last 90 days (`updatedafter`, `includedeleted=true`), removes deleted and merged ids, replaces revised events, and rewrites only the year partitions whose rows changed. Old years change too, as that count shows. The newest update the mirror holds is `comcat:high_water` in [collection.json](collection.json), and `updated` on each item is the last sync that rewrote it.
 - The mirror keeps only the current state. Earlier versions of a revised event, and deleted events, are not kept; a count you made last month can differ today, as it would on the API.
 - An event's year can change when its origin time is revised across midnight on 31 December; the sync moves it to its new partition.
 
@@ -184,8 +193,8 @@ SELECT filename FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-
 
 ## Columns not carried
 
-The API's `tz` (time zone offset), `url` (the event page, `https://earthquake.usgs.gov/earthquakes/eventpage/<id>`), `detail` (the GeoJSON detail feed, `https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=<id>&format=geojson`) and `title` (`M <mag> - <place>`) are not carried. Products such as ShakeMaps, moment tensors and DYFI reports are not mirrored; `types` lists which exist for an event, and the detail feed links them.
+The API's `tz` (time zone offset), `url` (the event page, `eventpage/<id>` under earthquake.usgs.gov/earthquakes, for example [us6000jllz](https://earthquake.usgs.gov/earthquakes/eventpage/us6000jllz)), `detail` (the GeoJSON detail feed, `query?eventid=<id>&format=geojson` on the API, for example [us6000jllz](https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us6000jllz&format=geojson)) and `title` (`M <mag> - <place>`) are not carried. Products such as ShakeMaps, moment tensors and DYFI reports are not mirrored; `types` lists which exist for an event, and the detail feed links them.
 
 ## Credit
 
-U.S. public domain. Cite: U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: Various, [https://doi.org/10.5066/F7MS3QZH](https://doi.org/10.5066/F7MS3QZH).
+U.S. public domain. Cite: U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: Various, [doi:10.5066/F7MS3QZH](https://doi.org/10.5066/F7MS3QZH).

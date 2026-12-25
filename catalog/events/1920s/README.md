@@ -17,4 +17,4 @@ One STAC item per partition. Each item's `data` asset is the GeoParquet of the C
 | [1928](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1920s/1928/1928.json) | 357 | 119 | 1928-01-01 to 1928-12-28 | 0.0 MB |
 | [1929](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1920s/1929/1929.json) | 376 | 125 | 1929-01-01 to 1929-12-31 | 0.0 MB |
 
-The columns, the recipes and the known limitations are in the collection's [README](../README.md) and [AGENTS.md](../AGENTS.md). Cite as: U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: Various, https://doi.org/10.5066/F7MS3QZH.
+The columns, the recipes and the known limitations are in the collection's [README](../README.md) and [AGENTS.md](../AGENTS.md). Cite as: U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: Various, [doi:10.5066/F7MS3QZH](https://doi.org/10.5066/F7MS3QZH).

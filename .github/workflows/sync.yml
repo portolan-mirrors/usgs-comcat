@@ -16,8 +16,8 @@ name: Sync
 
 on:
   schedule:
-    # ComCat changes all day; once a day is the cadence the issue asks for
-    # and keeps the upload to the current year's partition and the tiles.
+    # ComCat changes every day. Once a day keeps the mirror within a day of
+    # the API while the upload stays at the rewritten partitions and tiles.
     - cron: "17 6 * * *"
   workflow_dispatch:
     inputs:
@@ -158,8 +158,8 @@ jobs:
 
       # Only main publishes. GitHub compares strings in `if:` without case,
       # so the check is in the shell.
-      - name: Refuse to publish from a branch
-        if: steps.sync.outputs.changed == 'true'
+      - name: Refuse to publish or commit from a branch
+        if: steps.sync.outputs.changed == 'true' || steps.sync.outputs.changed == 'state'
         run: |
           if [ "$GITHUB_REF" != "refs/heads/main" ]; then
             echo "sync publishes only from main, not $GITHUB_REF"; exit 1
@@ -201,6 +201,14 @@ jobs:
     permissions:
       contents: write
     steps:
+      # The sync job refuses branches too; checked again here, before any
+      # checkout or push, because this job pushes to main.
+      - name: Refuse to commit from a branch
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "sync commits only from main, not $GITHUB_REF"; exit 1
+          fi
+
       # The commit the sync built on, so the artifact's catalog/ replaces
       # only what the sync saw; then rebase onto main. Full history, so the
       # rebase works.

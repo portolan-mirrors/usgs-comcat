@@ -37,6 +37,7 @@ Magnitude 6 and larger earthquakes per year since 2000, with DuckDB:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
+SET TimeZone = 'UTC';
 SELECT year(time) AS year, count(*) AS m6_plus
 FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/usgs-comcat/events/*/*/*.parquet')
 WHERE mag >= 6 AND type = 'earthquake' AND time >= TIMESTAMPTZ '2000-01-01'
@@ -49,7 +50,7 @@ More recipes, and the semantics of event types, review status, magnitude types, 
 
 | Column | Type | Description |
 |---|---|---|
-| `id` | string | Preferred event id: the network code followed by the network's event code (for example `us7000abcd`). The id of an event can change when ComCat associates it with a solution from another network; every id it has carried is in `ids`. The event page is https://earthquake.usgs.gov/earthquakes/eventpage/<id>. |
+| `id` | string | Preferred event id: the network code followed by the network's event code (for example `us7000abcd`). The id of an event can change when ComCat associates it with a solution from another network; every id it has carried is in `ids`. The USGS event page is `eventpage/<id>` under earthquake.usgs.gov/earthquakes. |
 | `time` | timestamp | Origin time of the event, UTC, to the millisecond (API `time`). |
 | `updated` | timestamp | Time the event was most recently updated in ComCat, UTC (API `updated`). |
 | `mag` | float64 | Magnitude of the event, of the type in `magType`. ComCat reports the preferred magnitude, which can be any of the magnitude types; magnitudes of different types are not strictly comparable. Null when no magnitude was computed. |
@@ -92,6 +93,19 @@ All three styles read [events.pmtiles](https://data.source.coop/portolan-mirrors
 | Depth zone | `depth` | Events of M2.5 or larger coloured by the USGS depth zones: shallow (0 to 70 km), intermediate (70 to 300 km) and deep (300 to 700 km); sized by magnitude. Classes: Shallow, 0 to 70 km, Intermediate, 70 to 300 km, Deep, 300 km and deeper. |
 | Review status | `review-status` | Events of M2.5 or larger by whether a human has reviewed them (`status`); sized by magnitude. Classes: Reviewed by a human, Automatic, not reviewed. |
 
+## Uses and limits
+
+What it is for: counting and mapping seismicity, selecting events by time, place, depth and magnitude, and finding the ComCat event (and its USGS event page, for example [us6000jllz](https://earthquake.usgs.gov/earthquakes/eventpage/us6000jllz)) behind a date and place. The M6+ per-year counts match the API's own counts (see [AGENTS.md](AGENTS.md)).
+
+Where it misleads:
+
+- **Uncertainty is data, and it varies.** "The horizontal and vertical uncertainties in an event's location varies from about 100 m horizontally and 300 meters vertically for the best located events, those in the middle of densely spaced seismograph networks, to 10s of kilometers for global events in many parts of the world" ([event terms](https://earthquake.usgs.gov/data/comcat/data-eventterms.php)). Each event's own estimate is in `horizontalError`, `depthError` and `magError`, null when the network supplies none.
+- **Detection follows the networks.** Small events are recorded where regional networks are dense and contribute to ComCat, and missing elsewhere; the share of small events by contributing network (`net`) shows it. Do not read the map of small events as a map of where small earthquakes happen, and choose a magnitude floor before you compare regions or decades.
+- **Magnitudes mix types.** `mag` is the preferred magnitude of whatever `magType` ComCat chose, and "the various magnitude-types may have values that differ by more than a magnitude-unit for very large and very small earthquakes" ([event terms](https://earthquake.usgs.gov/data/comcat/data-eventterms.php)).
+- **Depths can be defaults.** Depths of 5, 10 or 33 km are often fixed defaults where the depth was not resolved (event terms).
+- **Not only earthquakes.** `type` includes explosions, quarry blasts, ice quakes and other events.
+- **It moves.** Events are revised, merged and deleted after they appear; the mirror follows within a day and keeps no earlier versions.
+
 ## Related
 
 - [NOAA NCEI Global Significant Earthquake Database](https://data.source.coop/portolan-mirrors/ncei-hazards/earthquakes/collection.json), mirrored in the [NCEI hazards catalog](https://data.source.coop/portolan-mirrors/ncei-hazards/catalog.json): the earthquakes NCEI classes as significant (deaths, damage, M7.5+, MMI X+ or a tsunami) since 2150 BC, with their effects: a much smaller, impact-focused list.
@@ -100,7 +114,7 @@ All three styles read [events.pmtiles](https://data.source.coop/portolan-mirrors
 
 "USGS-authored or produced data and information are considered to be in the U.S. Public Domain" ([USGS copyrights and credits](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)). ComCat also holds events contributed by networks outside the USGS (`net`, `sources`). The USGS asks for credit; cite the catalog by its DOI:
 
-> U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: Various, https://doi.org/10.5066/F7MS3QZH.
+> U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: Various, [doi:10.5066/F7MS3QZH](https://doi.org/10.5066/F7MS3QZH).
 
 ## Provenance
 

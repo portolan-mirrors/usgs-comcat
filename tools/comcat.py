@@ -16,7 +16,6 @@ CONTRIBUTORS_PAGE = "https://earthquake.usgs.gov/data/comcat/contributor/"
 COPYRIGHT_PAGE = "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
 DOI = "10.5066/F7MS3QZH"
 DOI_URL = "https://doi.org/10.5066/F7MS3QZH"
-EVENT_PAGE = "https://earthquake.usgs.gov/earthquakes/eventpage/{id}"
 
 # Generic, no personal details (BRIEF: be polite, no contact data in requests).
 USER_AGENT = "Mozilla/5.0 (compatible; portolan-mirror/1.0)"
@@ -36,6 +35,9 @@ EARLIEST = dt.datetime(1000, 1, 1, tzinfo=dt.timezone.utc)
 # Map tiles hold events of at least this magnitude.
 TILE_MIN_MAG = 2.5
 
+CREDIT_MD = ("U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National "
+             "Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: "
+             "Various, [doi:10.5066/F7MS3QZH](https://doi.org/10.5066/F7MS3QZH).")
 CREDIT = ("U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National "
           "Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: "
           "Various, https://doi.org/10.5066/F7MS3QZH.")
@@ -53,7 +55,7 @@ COLUMNS = [
      "Preferred event id: the network code followed by the network's event code "
      "(for example `us7000abcd`). The id of an event can change when ComCat associates "
      "it with a solution from another network; every id it has carried is in `ids`. "
-     "The event page is https://earthquake.usgs.gov/earthquakes/eventpage/<id>."),
+     "The USGS event page is `eventpage/<id>` under earthquake.usgs.gov/earthquakes."),
     ("time", "TIMESTAMPTZ",
      "Origin time of the event, UTC, to the millisecond (API `time`)."),
     ("updated", "TIMESTAMPTZ",

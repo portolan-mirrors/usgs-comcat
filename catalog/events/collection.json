@@ -140,8 +140,8 @@
    "roles": [
     "thumbnail"
    ],
-   "file:size": 392977,
-   "file:checksum": "1220b5a95262fc50899e99faf5bbe107360aecd0f580207df8c72bbeff1b5038b51a"
+   "file:size": 370889,
+   "file:checksum": "122014baceb4f15a7d59127d895f635167a11ecb4756897e9316b57026030b281977"
   }
  },
  "item_assets": {
@@ -348,7 +348,7 @@
   {
    "name": "id",
    "type": "string",
-   "description": "Preferred event id: the network code followed by the network's event code (for example `us7000abcd`). The id of an event can change when ComCat associates it with a solution from another network; every id it has carried is in `ids`. The event page is https://earthquake.usgs.gov/earthquakes/eventpage/<id>."
+   "description": "Preferred event id: the network code followed by the network's event code (for example `us7000abcd`). The id of an event can change when ComCat associates it with a solution from another network; every id it has carried is in `ids`. The USGS event page is `eventpage/<id>` under earthquake.usgs.gov/earthquakes."
   },
   {
    "name": "time",

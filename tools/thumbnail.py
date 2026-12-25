@@ -3,7 +3,7 @@
 
 Adapted from the portolan-thumbnails skill (render_one.sh, buildstyle.py and
 frame.py), by way of portolan-mirrors/fews-net-ipc. It frames the
-world between 60 S and 75 N to 3:2 in Web Mercator, draws the default style over the
+whole world, 74 S to 77.6 N, at 3:2 in Web Mercator, draws the default style over the
 local PMTiles on the Esri World Light Gray canvas, and runs the skill's
 Gate 1: a probe with no basemap must differ from a blank render and be at
 least 15% larger. Only a render that passes replaces the thumbnail;
@@ -41,9 +41,9 @@ BASEMAP = ("https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/"
            "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}")
 R = 6378137.0
 IDS = [COLL]
-# The inhabited world: Web Mercator blows the polar rows up, and few events
-# lie beyond these latitudes.
-FRAME = (-180.0, -60.0, 180.0, 75.0)
+# The whole width of the world at 3:2 in Web Mercator: 74 S to 77.6 N, with
+# no margin (a margin would push the frame past the antimeridian).
+FRAME = (-180.0, -74.0, 180.0, 77.6)
 
 
 def mx(lon: float) -> float:
@@ -126,7 +126,7 @@ def render(cid: str, data_dir: Path, port: int, size: int) -> Path | None:
                            "paint": {"raster-opacity": 0.55}}] + layers}
     probe = {**style, "sources": {"data": src}, "layers": [white] + layers}
     blank = {"version": 8, "sources": {}, "layers": [white]}
-    bbox = frame(*FRAME)
+    bbox = frame(*FRAME, margin=0)
     image = clip(port, render_style, bbox, size)
     p, b = clip(port, probe, bbox, 256), clip(port, blank, bbox, 256)
     if hashlib.sha256(p).digest() == hashlib.sha256(b).digest() or len(p) < len(b) * 1.15:

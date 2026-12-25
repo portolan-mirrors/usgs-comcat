@@ -307,7 +307,7 @@ One STAC item per partition. Each item's `data` asset is the GeoParquet of the C
 |---|---|---|---|---|
 {rows}
 
-The columns, the recipes and the known limitations are in the collection's [README](../README.md) and [AGENTS.md](../AGENTS.md). Cite as: {comcat.CREDIT}
+The columns, the recipes and the known limitations are in the collection's [README](../README.md) and [AGENTS.md](../AGENTS.md). Cite as: {comcat.CREDIT_MD}
 """
 
 
@@ -503,6 +503,7 @@ Magnitude 6 and larger earthquakes per year since 2000, with DuckDB:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
+SET TimeZone = 'UTC';
 SELECT year(time) AS year, count(*) AS m6_plus
 FROM read_parquet('{comcat.S3_PUBLIC}/{COLL}/*/*/*.parquet')
 WHERE mag >= 6 AND type = 'earthquake' AND time >= TIMESTAMPTZ '2000-01-01'
@@ -523,6 +524,19 @@ All three styles read [events.pmtiles]({comcat.PUBLIC}/{COLL}/events.pmtiles): e
 |---|---|---|
 {sty}
 
+## Uses and limits
+
+What it is for: counting and mapping seismicity, selecting events by time, place, depth and magnitude, and finding the ComCat event (and its USGS event page, for example [us6000jllz](https://earthquake.usgs.gov/earthquakes/eventpage/us6000jllz)) behind a date and place. The M6+ per-year counts match the API's own counts (see [AGENTS.md](AGENTS.md)).
+
+Where it misleads:
+
+- **Uncertainty is data, and it varies.** "The horizontal and vertical uncertainties in an event's location varies from about 100 m horizontally and 300 meters vertically for the best located events, those in the middle of densely spaced seismograph networks, to 10s of kilometers for global events in many parts of the world" ([event terms]({comcat.EVENT_TERMS})). Each event's own estimate is in `horizontalError`, `depthError` and `magError`, null when the network supplies none.
+- **Detection follows the networks.** Small events are recorded where regional networks are dense and contribute to ComCat, and missing elsewhere; the share of small events by contributing network (`net`) shows it. Do not read the map of small events as a map of where small earthquakes happen, and choose a magnitude floor before you compare regions or decades.
+- **Magnitudes mix types.** `mag` is the preferred magnitude of whatever `magType` ComCat chose, and "the various magnitude-types may have values that differ by more than a magnitude-unit for very large and very small earthquakes" ([event terms]({comcat.EVENT_TERMS})).
+- **Depths can be defaults.** Depths of 5, 10 or 33 km are often fixed defaults where the depth was not resolved (event terms).
+- **Not only earthquakes.** `type` includes explosions, quarry blasts, ice quakes and other events.
+- **It moves.** Events are revised, merged and deleted after they appear; the mirror follows within a day and keeps no earlier versions.
+
 ## Related
 
 - [NOAA NCEI Global Significant Earthquake Database]({comcat.NCEI_EARTHQUAKES}), mirrored in the [NCEI hazards catalog]({comcat.NCEI_HAZARDS}): the earthquakes NCEI classes as significant (deaths, damage, M7.5+, MMI X+ or a tsunami) since 2150 BC, with their effects: a much smaller, impact-focused list.
@@ -531,7 +545,7 @@ All three styles read [events.pmtiles]({comcat.PUBLIC}/{COLL}/events.pmtiles): e
 
 "USGS-authored or produced data and information are considered to be in the U.S. Public Domain" ([USGS copyrights and credits]({comcat.COPYRIGHT_PAGE})). ComCat also holds events contributed by networks outside the USGS (`net`, `sources`). The USGS asks for credit; cite the catalog by its DOI:
 
-> {comcat.CREDIT}
+> {comcat.CREDIT_MD}
 
 ## Provenance
 
@@ -556,7 +570,7 @@ The current count is `table:row_count` in the collection, regenerated at every s
 
 "USGS-authored or produced data and information are considered to be in the U.S. Public Domain" ([USGS copyrights and credits]({comcat.COPYRIGHT_PAGE})). Cite the catalog as:
 
-> {comcat.CREDIT}
+> {comcat.CREDIT_MD}
 
 ## How this mirror stays current
 

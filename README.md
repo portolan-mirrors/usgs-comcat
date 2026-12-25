@@ -18,6 +18,7 @@ Magnitude 6 and larger earthquakes per year, over every partition, with DuckDB:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
+SET TimeZone = 'UTC';
 SELECT year(time) AS year, count(*) AS m6_plus
 FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/usgs-comcat/events/*/*/*.parquet')
 WHERE mag >= 6 AND type = 'earthquake'
@@ -30,7 +31,7 @@ Event types, review status, magnitude types, and how events are revised and dele
 
 The [USGS copyrights and credits page](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) says: "USGS-authored or produced data and information are considered to be in the U.S. Public Domain." ComCat also carries events contributed by networks outside the USGS; the `net` and `sources` columns name them. The USGS asks for credit. Cite ComCat by its DOI:
 
-> U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: Various, https://doi.org/10.5066/F7MS3QZH.
+> U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: Various, [doi:10.5066/F7MS3QZH](https://doi.org/10.5066/F7MS3QZH).
 
 The STAC `license` is `other`, with a `license` link to the copyright page, a `cite-as` link to the DOI, and the citation in `attribution` and `sci:citation`.
 

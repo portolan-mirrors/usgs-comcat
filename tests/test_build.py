@@ -119,6 +119,37 @@ with tempfile.TemporaryDirectory() as tmp:
     rep, written = build_data.build(work, inc, base, tiles=False)
     ok(written == [], f"re-applying the same changes rewrites nothing ({written})")
 
+    # A run that uploaded 2021 and failed before its commit: the published
+    # file no longer matches the report. Without a refetch the run stops;
+    # with one, the partition is rebuilt from the API's full answer.
+    import shutil as sh
+    stale = tmp / "stale"
+    sh.copy(work / "publish" / "events" / build_data.part_rel("2020"), stale)
+    rep_saved = build_data.REPORT.read_text()
+    f21 = base / "events" / build_data.part_rel("2021")
+    sh.copy(stale, f21)  # wrong bytes where 2021 should be
+    inc2 = tmp / "inc2"
+    window(inc2, "e", [ev("us11", ms(2021, 5), ms(2027))])
+    try:
+        build_data.build(work, inc2, base, tiles=False)
+        ok(False, "a base partition that matches no record stops the run without a refetch")
+    except SystemExit as exc:
+        ok("does not match" in str(exc), "a base partition that matches no record stops the run")
+    build_data.REPORT.write_text(rep_saved)
+    full = tmp / "full2021"
+    window(full, "f", [ev("ci5", ms(2021, 1, 1, 1), ms(2026)), ev("us8", ms(2021, 3), ms(2026)),
+                       ev("ci12", ms(2021, 8), ms(2026, 6))])
+    downloads = []
+    rep, written = build_data.build(
+        work, inc2, base, tiles=False,
+        fetch_base=lambda p, dest: (downloads.append(p), sh.copy(stale, dest)),
+        refetch=lambda p: full)
+    r21 = rows_of(work, "2021")
+    ok(downloads == ["2021"] and rep["last_build"].get("refetched") == ["2021"],
+       f"the mismatched copy is downloaded again, then refetched ({downloads})")
+    ok(sorted(r21) == ["ci12", "ci5", "us11", "us8"],
+       f"the refetched partition plus the new event ({sorted(r21)})")
+
     bad = tmp / "bad"
     window(bad, "d", [ev("us9", ms(2020), ms(2026), status="final")])
     try:

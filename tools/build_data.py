@@ -259,11 +259,17 @@ def summarize(rep: dict) -> None:
 
 def build(work: Path, raw: Path, base_dir: Path | None, public_base: str | None = None,
           memory: str = "12GB", tiles: bool = True,
-          fetch_base: Callable[[str, Path], None] | None = None) -> tuple[dict, list[str]]:
+          fetch_base: Callable[[str, Path], None] | None = None,
+          refetch: Callable[[str], Path] | None = None) -> tuple[dict, list[str]]:
     """Returns the report and the partitions whose file was (re)written.
 
     fetch_base(partition, dest) downloads a published partition that a sync
-    must rebuild and that is not in base_dir yet (tools/sync.py)."""
+    must rebuild and that is not in base_dir, or whose copy there does not
+    match the recorded checksum (tools/sync.py). If the downloaded file does
+    not match either (a run that uploaded data and failed before its commit
+    reached git), refetch(partition) fetches the whole partition again from
+    the API into a directory of windows, and the partition is rebuilt from
+    it; without refetch the run stops."""
     old = json.loads(REPORT.read_text()) if REPORT.exists() else {}
     rep = old.get(COLL, {"partitions": {}}) if base_dir else {"partitions": {}}
     work = work.resolve()
@@ -286,7 +292,11 @@ def build(work: Path, raw: Path, base_dir: Path | None, public_base: str | None 
         con.execute(f"""CREATE OR REPLACE TEMP TABLE incoming AS
             SELECT *, {PARTITION_SQL} AS part FROM upserts""")
         published = {p: str(base_dir / COLL / part_rel(p)) for p in rep["partitions"]}
-        missing = [p for p, f in published.items() if not Path(f).exists()]
+        # A local copy that is not the recorded version is not used, even to
+        # look up ids.
+        missing = [p for p, f in published.items()
+                   if not Path(f).exists()
+                   or file_multihash(Path(f)) != rep["partitions"][p]["file:checksum"]]
         if missing and public_base:
             # Only the id column is read; the partitions to rebuild are then
             # downloaded by tools/sync.py.
@@ -298,13 +308,26 @@ def build(work: Path, raw: Path, base_dir: Path | None, public_base: str | None 
         for p in targets:
             src = base_dir / COLL / part_rel(p)
             if p in rep["partitions"]:
-                if not src.exists() and fetch_base:
+                want = rep["partitions"][p]["file:checksum"]
+                if fetch_base and (not src.exists() or file_multihash(src) != want):
+                    if src.exists():
+                        src.unlink()
                     fetch_base(p, src)
-                check(src.exists(), f"{p}: base partition {src} not downloaded")
-                check(file_multihash(src) == rep["partitions"][p]["file:checksum"],
-                      f"{p}: base partition does not match its recorded checksum")
-                base_rel = (f"(SELECT {SELECT_COLS}, ST_X(geometry) AS longitude, "
-                            f"ST_Y(geometry) AS latitude FROM read_parquet({lit(src)}))")
+                if src.exists() and file_multihash(src) == want:
+                    base_rel = (f"(SELECT {SELECT_COLS}, ST_X(geometry) AS longitude, "
+                                f"ST_Y(geometry) AS latitude FROM read_parquet({lit(src)}))")
+                else:
+                    check(refetch is not None,
+                          f"{p}: base partition {src} is missing or does not match its "
+                          f"recorded checksum")
+                    print(f"{p}: published file is not the recorded version; "
+                          f"refetching the partition from the API", flush=True)
+                    whole = refetch(p)
+                    stats.setdefault("refetched", []).append(p)
+                    base_rel = (f"(SELECT {SELECT_COLS}, longitude, latitude "
+                                f"FROM read_parquet({lit(str(whole) + '/*.parquet')}) "
+                                f"WHERE lower(status) IN ({', '.join(lit(x) for x in comcat.STATUSES)}) "
+                                f"QUALIFY row_number() OVER (PARTITION BY id ORDER BY updated DESC) = 1)")
             else:
                 base_rel = f"(SELECT {SELECT_COLS}, longitude, latitude FROM upserts LIMIT 0)"
             con.execute(f"""CREATE OR REPLACE TEMP TABLE part_rows AS

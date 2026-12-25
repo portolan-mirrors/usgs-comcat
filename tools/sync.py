@@ -17,7 +17,10 @@
    deleted or merged id (it reads only the `id` column of the published
    partitions) or receive a new event, downloads those partitions, checks
    each against its recorded `file:checksum`, and rewrites only the ones
-   whose rows changed. The map tiles are rebuilt when any partition was.
+   whose rows changed. A published partition that does not match its
+   recorded checksum (a run that uploaded and then failed before its commit
+   reached git) is fetched again in full from the API, so the next run
+   recovers on its own. The map tiles are rebuilt when any partition was.
 4. Regenerate. tools/make_catalog.py writes the items, the collection and
    items.parquet. The files to upload are staged in `<work>/stage-data`.
    tools/upstream.json records the new high-water mark and the run.
@@ -109,8 +112,14 @@ def main(argv: list[str] | None = None) -> int:
     metas = fetch.fetch(raw, comcat.EARLIEST, end, since_iso, a.workers)
     print(f"re-pulled {sum(m['geojson_rows'] for m in metas)} events in {len(metas)} windows")
     base = a.base_dir or (a.work / "base")
+    def refetch(partition: str) -> Path:
+        start, stop = comcat.partition_bounds(partition)
+        out = a.work / "refetch" / now.strftime("%Y%m%dT%H%M%S") / partition
+        fetch.fetch(out, start, stop, None, a.workers)
+        return out
+
     rep, written = build_data.build(a.work, raw, base, PUBLIC, a.memory, tiles=True,
-                                    fetch_base=download)
+                                    fetch_base=download, refetch=refetch)
     stats = rep["last_build"]
     newest = build_data.connect("1GB").execute(
         f"SELECT max(updated) FROM read_parquet('{raw}/*.parquet')").fetchone()[0]
