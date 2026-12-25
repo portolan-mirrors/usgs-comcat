@@ -80,6 +80,19 @@ def download(partition: str, dest: Path) -> None:
     print(f"downloaded {partition} ({dest.stat().st_size / 1e6:.1f} MB)", flush=True)
 
 
+def record_run(state: dict, run: dict, partitions: list[str], written: list[str]) -> None:
+    """Update the sync state for one run. Every partition not yet in the map
+    is pinned to the time it was last written (the previous sync, or the full
+    build), so an item's `updated` moves only when its own file is rewritten."""
+    parts = state.setdefault("partitions", {})
+    for p in partitions:
+        parts.setdefault(p, {"synced": state["synced"]})
+    state["synced"] = run["at"]
+    state["last_run"] = run
+    for p in written:
+        parts[p] = {"synced": run["at"]}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--work", type=Path, required=True)
@@ -130,10 +143,7 @@ def main(argv: list[str] | None = None) -> int:
            **{k: stats[k] for k in ("fetched", "upserts", "removals", "listed_in_another")}}
     if newest is not None:
         state["high_water"] = max(state["high_water"], build_data.iso(newest))
-    state["synced"] = run["at"]
-    state["last_run"] = run
-    for p in written:
-        state.setdefault("partitions", {})[p] = {"synced": run["at"]}
+    record_run(state, run, list(rep["partitions"]), written)
     UPSTREAM.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
 
     if not written:

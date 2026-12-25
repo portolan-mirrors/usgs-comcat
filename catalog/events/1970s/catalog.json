@@ -7,7 +7,7 @@
  "id": "events-1970s",
  "title": "ComCat events of the 1970s",
  "description": "The ComCat partitions of the 1970s, one item per year; each item's `data` asset is a GeoParquet of the events. The columns, the recipes and the quirks are in the [collection agent guide](../AGENTS.md).",
- "updated": "2026-12-25T07:07:16Z",
+ "updated": "2026-12-25T06:16:00Z",
  "links": [
   {
    "rel": "root",

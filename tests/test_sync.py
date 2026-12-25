@@ -81,5 +81,15 @@ with tempfile.TemporaryDirectory() as tmp:
     ok("2025-12-31T23:00:00.000" in out.getvalue(),
        "an old high-water mark widens the window to it (less one hour)")
 
+# Only rewritten partitions get the run's time; the others keep the time
+# they were last written.
+st = {"synced": "T0", "partitions": {"2022": {"synced": "T1"}}}
+sync.record_run(st, {"at": "T2"}, ["1900", "2022", "2026"], ["2026"])
+ok(st["partitions"] == {"1900": {"synced": "T0"}, "2022": {"synced": "T1"}, "2026": {"synced": "T2"}}
+   and st["synced"] == "T2", f"per-partition sync times ({st['partitions']})")
+sync.record_run(st, {"at": "T3"}, ["1900", "2022", "2026"], [])
+ok(st["partitions"]["1900"] == {"synced": "T0"} and st["synced"] == "T3",
+   "a run that rewrites nothing moves no partition time")
+
 print(f"sync: {len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

@@ -589,6 +589,8 @@ def main(argv: list[str] | None = None) -> int:
 
     items = []
     for p, part in sorted(rep["partitions"].items()):
+        # A partition never written by a sync was written by the full build,
+        # whose time is `synced` until the first sync pins it (tools/sync.py).
         synced = up.get("partitions", {}).get(p, {}).get("synced", up["synced"])
         it = item(p, part, synced)
         dump(CATALOG / COLL / comcat.decade_of(p) / p / f"{p}.json", it)

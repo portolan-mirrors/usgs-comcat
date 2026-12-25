@@ -7,7 +7,7 @@
  "id": "events-1930s",
  "title": "ComCat events of the 1930s",
  "description": "The ComCat partitions of the 1930s, one item per year; each item's `data` asset is a GeoParquet of the events. The columns, the recipes and the quirks are in the [collection agent guide](../AGENTS.md).",
- "updated": "2026-12-25T07:07:16Z",
+ "updated": "2026-12-25T06:16:00Z",
  "links": [
   {
    "rel": "root",

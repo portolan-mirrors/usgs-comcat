@@ -55,7 +55,7 @@ LAYOUT_DATA_DIR=../work/publish python tests/test_layout.py
 QUERY_DATA_DIR=../work/publish python tests/test_queries.py
 ```
 
-A full build does not touch `tools/upstream.json`; after one, set `high_water` to the newest
+A full build does not touch `tools/upstream.json`; after one, empty its `partitions` map, set `high_water` to the newest
 `updated` in the build (`SELECT max(updated) FROM read_parquet('../work/raw/*.parquet')`) and
 `synced` to the time the fetch started.
 

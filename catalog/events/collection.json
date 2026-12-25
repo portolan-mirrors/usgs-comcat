@@ -80,8 +80,8 @@
    "roles": [
     "collection-mirror"
    ],
-   "file:size": 30027,
-   "file:checksum": "12201af82280d9a9cd73902b51ea18bf3c553c407613f65269b5c9f510d342159f4b"
+   "file:size": 30038,
+   "file:checksum": "1220fdee2e09877e3901212ec08a9f86696e999be08728a019387a785ffca26f9e34"
   },
   "pmtiles": {
    "href": "./events.pmtiles",
