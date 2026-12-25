@@ -1,6 +1,25 @@
 {
- "high_water": "2026-12-25T06:14:31.762Z",
- "partitions": {},
- "synced": "2026-12-25T06:16:00Z",
+ "high_water": "2026-12-25T07:02:00.884Z",
+ "last_run": {
+  "at": "2026-12-25T07:07:16Z",
+  "fetched": 48709,
+  "listed_in_another": 0,
+  "removals": 900,
+  "rewritten": [
+   "2022",
+   "2026"
+  ],
+  "updated_after": "2026-09-26T07:03:00.887",
+  "upserts": 47809
+ },
+ "partitions": {
+  "2022": {
+   "synced": "2026-12-25T07:07:16Z"
+  },
+  "2026": {
+   "synced": "2026-12-25T07:07:16Z"
+  }
+ },
+ "synced": "2026-12-25T07:07:16Z",
  "window_days": 90
 }

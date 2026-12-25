@@ -68,8 +68,8 @@
    ]
   }
  },
- "updated": "2026-12-25T06:16:00Z",
- "comcat:high_water": "2026-12-25T06:14:31.762Z",
+ "updated": "2026-12-25T07:07:16Z",
+ "comcat:high_water": "2026-12-25T07:02:00.884Z",
  "processing_notes": "tools/fetch.py pages the [FDSN event web service](https://earthquake.usgs.gov/fdsnws/event/1/) (`https://earthquake.usgs.gov/fdsnws/event/1/query`) by windows of origin time. Each window is sized with the `count` endpoint and split until it holds at most 15,000 events, under the API's 20,000-event cap; three requests at a time, retries with backoff, User-Agent `Mozilla/5.0 (compatible; portolan-mirror/1.0)`. Each window is fetched as GeoJSON and as CSV (the CSV adds horizontalError, depthError, magError, magNst, locationSource and magSource) and the two are joined on the event id. tools/build_data.py keeps one row per id (newest `updated`), drops the API's `tz`, `url`, `detail` and `title` (constant, or derived from other columns), turns `ids`, `sources` and `types` into lists, moves longitude and latitude into a 2D point geometry (depth stays a column), checks every status, time and coordinate, and writes GeoParquet 1.1 (zstd, bbox covering) per year of origin time, Hilbert-sorted; events before 1900 share one partition. The PMTiles (tippecanoe, zoom 0 to 10) hold every event of M2.5 or larger, thinned by zoom: M6+ from zoom 0, M5.5+ from zoom 2, M5+ from zoom 3, M4.5+ from zoom 4, M4+ from zoom 5, M3.5+ from zoom 6, M3+ from zoom 7, M2.5+ from zoom 8. The daily sync (tools/sync.py) re-pulls every event updated in the last 90 days with `updatedafter` and `includedeleted=true`, removes deleted and merged ids, and rewrites only the partitions whose rows changed.",
  "assets": {
   "items": {
@@ -81,7 +81,7 @@
     "collection-mirror"
    ],
    "file:size": 30027,
-   "file:checksum": "12205cb8da4a5397d7089e3a389ef97ad52cabff1b96c63ee7aef2075b0e53d7095e"
+   "file:checksum": "12201af82280d9a9cd73902b51ea18bf3c553c407613f65269b5c9f510d342159f4b"
   },
   "pmtiles": {
    "href": "./events.pmtiles",
@@ -92,8 +92,8 @@
     "visual",
     "overview"
    ],
-   "file:size": 221107512,
-   "file:checksum": "122095a20b82e59b6313555a03244679e2515060a703d336b4703f888913baa09bce",
+   "file:size": 221108138,
+   "file:checksum": "1220f42536c3db090d4c96f433d236c2da2dd3aaab915fdfce502f0106800c55310f",
    "pmtiles:layers": [
     "events"
    ]
@@ -506,5 +506,5 @@
    "description": "Bounding box of the geometry (GeoParquet 1.1 covering), for bbox-filtered reads."
   }
  ],
- "table:row_count": 4936250
+ "table:row_count": 4936256
 }
