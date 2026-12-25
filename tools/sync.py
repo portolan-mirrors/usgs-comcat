@@ -17,10 +17,12 @@
    deleted or merged id (it reads only the `id` column of the published
    partitions) or receive a new event, downloads those partitions, checks
    each against its recorded `file:checksum`, and rewrites only the ones
-   whose rows changed. A published partition that does not match its
-   recorded checksum (a run that uploaded and then failed before its commit
-   reached git) is fetched again in full from the API, so the next run
-   recovers on its own. The map tiles are rebuilt when any partition was.
+   whose rows changed. A published partition whose size (checked by HEAD
+   for every partition) or checksum does not match the record, as after a
+   run that uploaded and then failed before its commit reached git, is
+   fetched again in full from the API and rewritten, so the next run
+   recovers on its own. A partition rewritten with the same size is caught
+   only when a later change touches it. The map tiles are rebuilt when any partition was.
 4. Regenerate. tools/make_catalog.py writes the items, the collection and
    items.parquet. The files to upload are staged in `<work>/stage-data`.
    tools/upstream.json records the new high-water mark and the run.

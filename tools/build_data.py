@@ -40,6 +40,9 @@ import json
 import os
 import subprocess
 import sys
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Callable
 
@@ -200,6 +203,18 @@ def gpio_check(path: Path) -> None:
     check(res.returncode == 0, f"gpio check failed on {path}:\n{res.stdout}{res.stderr}")
 
 
+def head_size(url: str) -> int | None:
+    """Content-Length of a published file, or None if it is not there."""
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": comcat.USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return int(r.headers["Content-Length"])
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return None
+        raise
+
+
 def partitions_holding(con, sources: dict[str, str]) -> set[str]:
     """Partitions whose published rows include an id in removed_ids (reads only `id`)."""
     if not sources:
@@ -260,7 +275,8 @@ def summarize(rep: dict) -> None:
 def build(work: Path, raw: Path, base_dir: Path | None, public_base: str | None = None,
           memory: str = "12GB", tiles: bool = True,
           fetch_base: Callable[[str, Path], None] | None = None,
-          refetch: Callable[[str], Path] | None = None) -> tuple[dict, list[str]]:
+          refetch: Callable[[str], Path] | None = None,
+          published_size: Callable[[str], int | None] | None = None) -> tuple[dict, list[str]]:
     """Returns the report and the partitions whose file was (re)written.
 
     fetch_base(partition, dest) downloads a published partition that a sync
@@ -269,7 +285,12 @@ def build(work: Path, raw: Path, base_dir: Path | None, public_base: str | None 
     not match either (a run that uploaded data and failed before its commit
     reached git), refetch(partition) fetches the whole partition again from
     the API into a directory of windows, and the partition is rebuilt from
-    it; without refetch the run stops."""
+    it; without refetch the run stops.
+
+    published_size(url) returns the size of a published file (HTTP HEAD by
+    default). A partition read from the bucket whose size differs from the
+    report is rebuilt even when no changed event points at it: that is how a
+    failed run whose only change there was a removal is caught."""
     old = json.loads(REPORT.read_text()) if REPORT.exists() else {}
     rep = old.get(COLL, {"partitions": {}}) if base_dir else {"partitions": {}}
     work = work.resolve()
@@ -297,14 +318,27 @@ def build(work: Path, raw: Path, base_dir: Path | None, public_base: str | None 
         missing = [p for p, f in published.items()
                    if not Path(f).exists()
                    or file_multihash(Path(f)) != rep["partitions"][p]["file:checksum"]]
+        drifted: set[str] = set()
         if missing and public_base:
             # Only the id column is read; the partitions to rebuild are then
             # downloaded by tools/sync.py.
             for p in missing:
                 published[p] = f"{public_base}/{COLL}/{part_rel(p)}"
-        targets = sorted(partitions_holding(con, published) | {
+            size_of = published_size or head_size
+            with ThreadPoolExecutor(16) as pool:
+                sizes = dict(zip(missing, pool.map(lambda p: size_of(published[p]), missing)))
+            drifted = {p for p, n in sizes.items()
+                       if n != rep["partitions"][p]["file:size"]}
+            for p in sorted(drifted):
+                print(f"{p}: published size {sizes[p]} is not the recorded "
+                      f"{rep['partitions'][p]['file:size']}; rebuilding it", flush=True)
+        targets = sorted(partitions_holding(con, published) | drifted | {
             r[0] for r in con.execute("SELECT DISTINCT part FROM incoming").fetchall()})
         stats["targets"] = targets
+        # Base files checked against the report; only these feed the tiles.
+        verified = {p for p in rep["partitions"] if p not in missing}
+        if drifted:
+            stats["drifted"] = sorted(drifted)
         for p in targets:
             src = base_dir / COLL / part_rel(p)
             if p in rep["partitions"]:
@@ -314,6 +348,7 @@ def build(work: Path, raw: Path, base_dir: Path | None, public_base: str | None 
                         src.unlink()
                     fetch_base(p, src)
                 if src.exists() and file_multihash(src) == want:
+                    verified.add(p)
                     base_rel = (f"(SELECT {SELECT_COLS}, ST_X(geometry) AS longitude, "
                                 f"ST_Y(geometry) AS latitude FROM read_parquet({lit(src)}))")
                 else:
@@ -339,7 +374,10 @@ def build(work: Path, raw: Path, base_dir: Path | None, public_base: str | None 
             n = con.execute("SELECT count(*) FROM part_rows").fetchone()[0]
             if n == 0:
                 check(False, f"{p}: every row would be removed; investigate before deleting")
-            if p in rep["partitions"] and row_hash(con, "part_rows") == rep["partitions"][p]["hash"]:
+            # A partition whose published file is not the recorded one is
+            # rewritten even if its rows match the record.
+            if (p in rep["partitions"] and p in verified
+                    and row_hash(con, "part_rows") == rep["partitions"][p]["hash"]):
                 print(f"{p}: unchanged", flush=True)
                 continue
             rep["partitions"][p] = write_partition(con, p, "part_rows", out / part_rel(p))
@@ -347,13 +385,15 @@ def build(work: Path, raw: Path, base_dir: Path | None, public_base: str | None 
             print(f"{p}: {n} rows (rewritten)", flush=True)
     dup = con.execute("SELECT count(*) FROM upserts").fetchone()[0]
     check(dup == stats["upserts"], "upserts changed while building")
+    if base_dir is None:
+        verified = set()
     if tiles and (written or base_dir is None):
         sources = []
         for p in sorted(rep["partitions"]):
             local = out / part_rel(p)
             if local.exists() and (base_dir is None or p in written):
                 sources.append(str(local))
-            elif (base_dir and (base_dir / COLL / part_rel(p)).exists()):
+            elif base_dir and p in verified:
                 sources.append(str(base_dir / COLL / part_rel(p)))
             else:
                 check(public_base is not None, f"{p}: no local file for the tiles")

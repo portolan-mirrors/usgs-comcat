@@ -15,6 +15,7 @@ Skips (exit 0) when gpio is not on PATH, which the light CI job lacks.
 from __future__ import annotations
 
 import datetime as dt
+import os
 import shutil
 import sys
 import tempfile
@@ -149,6 +150,28 @@ with tempfile.TemporaryDirectory() as tmp:
        f"the mismatched copy is downloaded again, then refetched ({downloads})")
     ok(sorted(r21) == ["ci12", "ci5", "us11", "us8"],
        f"the refetched partition plus the new event ({sorted(r21)})")
+
+    # A failed run whose only change to 1999 was a removal: no incoming event
+    # points at 1999, but the published file's size is not the recorded one.
+    pub = tmp / "pub"
+    sh.copytree(work / "publish", pub)
+    sh.copy(stale, pub / "events" / build_data.part_rel("1999"))
+    empty = tmp / "emptybase"
+    (empty / "events").mkdir(parents=True)
+    full99 = tmp / "full1999"
+    window(full99, "g", [ev("ci99", ms(1999, 6), ms(2026))])
+    inc3 = tmp / "inc3"
+    window(inc3, "h", [ev("us12", ms(2021, 9), ms(2027))])
+    downloads = []
+    rep, written = build_data.build(
+        work, inc3, empty, public_base=str(pub), tiles=False,
+        fetch_base=lambda p, dest: (downloads.append(p), dest.parent.mkdir(parents=True, exist_ok=True),
+                                    sh.copy(pub / "events" / build_data.part_rel(p), dest)),
+        refetch=lambda p: full99,
+        published_size=lambda url: os.path.getsize(url))
+    ok(rep["last_build"].get("drifted") == ["1999"] and "1999" in written,
+       f"a published partition of the wrong size is rebuilt ({rep['last_build'].get('drifted')}, {written})")
+    ok(sorted(rows_of(work, "1999")) == ["ci99"], "it is rebuilt from the API's answer")
 
     bad = tmp / "bad"
     window(bad, "d", [ev("us9", ms(2020), ms(2026), status="final")])
