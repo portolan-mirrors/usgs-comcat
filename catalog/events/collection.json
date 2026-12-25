@@ -108,7 +108,7 @@
     "default"
    ],
    "file:size": 1740,
-   "file:checksum": "1220e0214fe2fdbe8704399a0f1cb1b54ef69889638d2a19c85fbe2fa063c28d1129"
+   "file:checksum": "1220418a9349a66bb1d2db2fea76078c91502269bc2dadb964b2357d66aabc7f0756"
   },
   "style-depth": {
    "href": "./styles/depth.json",
@@ -119,7 +119,7 @@
     "style"
    ],
    "file:size": 1701,
-   "file:checksum": "1220de3e5fb6320d0824db8d9b905f3ee14eecd460f0734eff82ad46c6683059cdfa"
+   "file:checksum": "122077244fdc6c58df3bb593f9c0e2be6b3a45a9389750bfa5dc730e5c3968e465dd"
   },
   "style-review-status": {
    "href": "./styles/review-status.json",
@@ -130,7 +130,7 @@
     "style"
    ],
    "file:size": 1701,
-   "file:checksum": "1220c0c5c3c3326b129fe36555bb70695f2a8ff9c0b08b59d68375f746a9baca7007"
+   "file:checksum": "1220144fc29ec622a1c44948785234083e3860fbaa29b1a181c697f8e041442335f7"
   },
   "thumbnail": {
    "href": "./thumbnail.png",
@@ -140,8 +140,8 @@
    "roles": [
     "thumbnail"
    ],
-   "file:size": 326055,
-   "file:checksum": "12205fdda9a5456fb1e3ef90f304a464392a4242d12ba39973a025418e1d235f39c9"
+   "file:size": 311234,
+   "file:checksum": "12204c9496ad5826b4f9be02093c087f72355901ac1a1844eb7012872a213b0d21fb"
   }
  },
  "item_assets": {

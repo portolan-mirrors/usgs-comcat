@@ -164,9 +164,10 @@ def style(sid: str, title: str, description: str, colour) -> dict:
              "paint": {"circle-color": colour, "circle-radius": RADIUS,
                        "circle-opacity": 0.7,
                        "circle-stroke-color": "rgba(40,40,40,0.6)",
-                       # No outline at the world view, where it is most of a small dot.
+                       # No outline up to zoom 4 (the world view), where it is most of a small
+                       # dot; it grows to 0.4 px by zoom 6.
                        "circle-stroke-width": ["interpolate", ["linear"], ["zoom"],
-                                               0, 0, 4, 0.4]}},
+                                               4, 0, 6, 0.4]}},
         ],
     }
 
