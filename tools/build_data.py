@@ -297,9 +297,11 @@ def build(work: Path, raw: Path, base_dir: Path | None, public_base: str | None 
     it; without refetch the run stops.
 
     published_size(url) returns the size of a published file (HTTP HEAD by
-    default). A partition read from the bucket whose size differs from the
-    report is rebuilt even when no changed event points at it: that is how a
-    failed run whose only change there was a removal is caught."""
+    default), checked for every recorded partition when public_base is set.
+    A partition whose published size differs from the report is rewritten
+    even when no changed event points at it and its rows match the record,
+    from whichever copy above matches the record: that is how a failed run
+    whose only change there was a removal, or whose upload failed, is caught."""
     old = json.loads(REPORT.read_text()) if REPORT.exists() else {}
     rep = old.get(COLL, {"partitions": {}}) if base_dir else {"partitions": {}}
     work = work.resolve()
