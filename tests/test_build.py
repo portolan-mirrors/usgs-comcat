@@ -173,6 +173,47 @@ with tempfile.TemporaryDirectory() as tmp:
        f"a published partition of the wrong size is rebuilt ({rep['last_build'].get('drifted')}, {written})")
     ok(sorted(rows_of(work, "1999")) == ["ci99"], "it is rebuilt from the API's answer")
 
+    # A local sync rewrote 1999 and its upload failed: the local copy matches
+    # the report, the bucket holds the old file. 1999 is rewritten (and so
+    # staged) from the good local copy, without a refetch.
+    local = tmp / "localbase"
+    sh.copytree(work / "publish", local)
+    pub2 = tmp / "pub2"
+    sh.copytree(work / "publish", pub2)
+    sh.copy(stale, pub2 / "events" / build_data.part_rel("1999"))
+    inc4 = tmp / "inc4"
+    window(inc4, "i", [ev("us13", ms(2021, 10), ms(2027))])
+    rep, written = build_data.build(
+        work, inc4, local, public_base=str(pub2), tiles=False,
+        refetch=lambda p: (_ for _ in ()).throw(AssertionError("no refetch expected")),
+        published_size=lambda url: os.path.getsize(url))
+    ok(rep["last_build"].get("drifted") == ["1999"] and "1999" in written,
+       f"a good local copy does not hide a stale bucket object ({written})")
+    ok(sorted(rows_of(work, "1999")) == ["ci99"], "it is rewritten from the local copy")
+
+    # head_size retries a transient error.
+    import urllib.error as ue
+    import urllib.request as ur
+    calls = []
+
+    class Resp:
+        headers = {"Content-Length": "42"}
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+
+    def flaky(req, timeout):
+        calls.append(1)
+        if len(calls) == 1:
+            raise ue.HTTPError(req.full_url, 503, "busy", {}, None)
+        return Resp()
+    real, ur.urlopen = ur.urlopen, flaky
+    real_sleep, build_data.time.sleep = build_data.time.sleep, lambda s: None
+    try:
+        ok(build_data.head_size("https://example.invalid/x") == 42 and len(calls) == 2,
+           "a 503 on a size request is retried")
+    finally:
+        ur.urlopen, build_data.time.sleep = real, real_sleep
+
     bad = tmp / "bad"
     window(bad, "d", [ev("us9", ms(2020), ms(2026), status="final")])
     try:

@@ -40,6 +40,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -203,16 +204,24 @@ def gpio_check(path: Path) -> None:
     check(res.returncode == 0, f"gpio check failed on {path}:\n{res.stdout}{res.stderr}")
 
 
-def head_size(url: str) -> int | None:
-    """Content-Length of a published file, or None if it is not there."""
+def head_size(url: str, tries: int = 5) -> int | None:
+    """Content-Length of a published file, or None if it is not there.
+    Retries 429, 5xx and network errors with a growing pause."""
     req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": comcat.USER_AGENT})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return int(r.headers["Content-Length"])
-    except urllib.error.HTTPError as exc:
-        if exc.code == 404:
-            return None
-        raise
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return int(r.headers["Content-Length"])
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                return None
+            if exc.code != 429 and exc.code < 500 or attempt == tries - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError):
+            if attempt == tries - 1:
+                raise
+        time.sleep(2 ** attempt)
+    raise AssertionError("unreachable")
 
 
 def partitions_holding(con, sources: dict[str, str]) -> set[str]:
@@ -319,19 +328,23 @@ def build(work: Path, raw: Path, base_dir: Path | None, public_base: str | None 
                    if not Path(f).exists()
                    or file_multihash(Path(f)) != rep["partitions"][p]["file:checksum"]]
         drifted: set[str] = set()
-        if missing and public_base:
-            # Only the id column is read; the partitions to rebuild are then
-            # downloaded by tools/sync.py.
-            for p in missing:
-                published[p] = f"{public_base}/{COLL}/{part_rel(p)}"
+        if public_base:
+            # The bucket is checked for every partition, whether or not a
+            # good local copy exists: a run that failed after rewriting a
+            # file locally, or after uploading it, leaves the two apart.
             size_of = published_size or head_size
+            urls = {p: f"{public_base}/{COLL}/{part_rel(p)}" for p in rep["partitions"]}
             with ThreadPoolExecutor(16) as pool:
-                sizes = dict(zip(missing, pool.map(lambda p: size_of(published[p]), missing)))
+                sizes = dict(zip(urls, pool.map(size_of, urls.values())))
             drifted = {p for p, n in sizes.items()
                        if n != rep["partitions"][p]["file:size"]}
             for p in sorted(drifted):
                 print(f"{p}: published size {sizes[p]} is not the recorded "
-                      f"{rep['partitions'][p]['file:size']}; rebuilding it", flush=True)
+                      f"{rep['partitions'][p]['file:size']}; rewriting it", flush=True)
+            # Only the id column is read; the partitions to rebuild are then
+            # downloaded by tools/sync.py.
+            for p in missing:
+                published[p] = urls[p]
         targets = sorted(partitions_holding(con, published) | drifted | {
             r[0] for r in con.execute("SELECT DISTINCT part FROM incoming").fetchall()})
         stats["targets"] = targets
@@ -376,7 +389,7 @@ def build(work: Path, raw: Path, base_dir: Path | None, public_base: str | None 
                 check(False, f"{p}: every row would be removed; investigate before deleting")
             # A partition whose published file is not the recorded one is
             # rewritten even if its rows match the record.
-            if (p in rep["partitions"] and p in verified
+            if (p in rep["partitions"] and p in verified and p not in drifted
                     and row_hash(con, "part_rows") == rep["partitions"][p]["hash"]):
                 print(f"{p}: unchanged", flush=True)
                 continue
