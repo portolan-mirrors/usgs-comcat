@@ -140,10 +140,14 @@ def step(prop: str, classes: list) -> list:
     return expr
 
 
+# Radius by magnitude, growing with zoom. Exponential in magnitude (base
+# 1.6), so the few great earthquakes stand out and the many M2.5-M5 events
+# stay small: at the world view the old radii (M6 at 2.5 px) merged every
+# plate boundary into one solid band.
 RADIUS = ["interpolate", ["linear"], ["zoom"],
-          0, ["interpolate", ["linear"], ["get", "mag"], 2.5, 0.6, 6, 2.5, 9, 7],
-          6, ["interpolate", ["linear"], ["get", "mag"], 2.5, 1.5, 6, 6, 9, 16],
-          10, ["interpolate", ["linear"], ["get", "mag"], 2.5, 3, 6, 10, 9, 24]]
+          0, ["interpolate", ["exponential", 1.6], ["get", "mag"], 2.5, 0.4, 6, 1.4, 9, 6],
+          6, ["interpolate", ["exponential", 1.6], ["get", "mag"], 2.5, 1.2, 6, 4, 9, 14],
+          10, ["interpolate", ["exponential", 1.6], ["get", "mag"], 2.5, 3, 6, 9, 9, 24]]
 
 
 def style(sid: str, title: str, description: str, colour) -> dict:
@@ -158,9 +162,11 @@ def style(sid: str, title: str, description: str, colour) -> dict:
              "source-layer": TILE_LAYER,
              "layout": {"circle-sort-key": ["get", "mag"]},
              "paint": {"circle-color": colour, "circle-radius": RADIUS,
-                       "circle-opacity": 0.8,
+                       "circle-opacity": 0.7,
                        "circle-stroke-color": "rgba(40,40,40,0.6)",
-                       "circle-stroke-width": 0.4}},
+                       # No outline at the world view, where it is most of a small dot.
+                       "circle-stroke-width": ["interpolate", ["linear"], ["zoom"],
+                                               0, 0, 4, 0.4]}},
         ],
     }
 

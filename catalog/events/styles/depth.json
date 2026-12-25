@@ -49,41 +49,44 @@
      [
       "interpolate",
       [
-       "linear"
+       "exponential",
+       1.6
       ],
       [
        "get",
        "mag"
       ],
       2.5,
-      0.6,
+      0.4,
       6,
-      2.5,
+      1.4,
       9,
-      7
+      6
      ],
      6,
      [
       "interpolate",
       [
-       "linear"
+       "exponential",
+       1.6
       ],
       [
        "get",
        "mag"
       ],
       2.5,
-      1.5,
+      1.2,
       6,
-      6,
+      4,
       9,
-      16
+      14
      ],
      10,
      [
       "interpolate",
       [
-       "linear"
+       "exponential",
+       1.6
       ],
       [
        "get",
@@ -92,14 +95,26 @@
       2.5,
       3,
       6,
-      10,
+      9,
       9,
       24
      ]
     ],
-    "circle-opacity": 0.8,
+    "circle-opacity": 0.7,
     "circle-stroke-color": "rgba(40,40,40,0.6)",
-    "circle-stroke-width": 0.4
+    "circle-stroke-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     0,
+     0,
+     4,
+     0.4
+    ]
    }
   }
  ]
