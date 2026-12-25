@@ -4,8 +4,10 @@
     python3 tools/check_sync.py                 # fail on any difference
     python3 tools/check_sync.py --allow-behind  # fail only if the bucket is ahead
 
-"Ahead" means the published tools-generated `updated` of a collection is newer
-than the one in git: a sync published and failed to commit. "Behind" is the
+"Ahead" means the published `updated` of the root catalog or a collection is
+newer than the one in git: a sync published and failed to commit. Only those
+carry the global sync time; decade catalogs and items take the time their
+partitions were last written, which a correction can move back. "Behind" is the
 normal state just before a publish. No credentials needed.
 """
 from __future__ import annotations
@@ -50,7 +52,8 @@ def main() -> int:
         if remote == path.read_bytes():
             continue
         differ.append(rel.as_posix())
-        if remote is not None and path.suffix == ".json":
+        if remote is not None and (rel.name == "collection.json"
+                                   or rel.as_posix() == "catalog.json"):
             try:
                 r_upd = json.loads(remote).get("updated") or ""
                 l_upd = json.loads(path.read_text()).get("updated") or ""
