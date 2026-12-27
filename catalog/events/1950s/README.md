@@ -8,7 +8,7 @@ One STAC item per partition. Each item's `data` asset is the GeoParquet of the C
 |---|---|---|---|---|
 | [1950](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1950s/1950/1950.json) | 1,052 | 123 | 1950-01-02 to 1950-12-30 | 0.1 MB |
 | [1951](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1950s/1951/1951.json) | 822 | 135 | 1951-01-01 to 1951-12-31 | 0.1 MB |
-| [1952](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1950s/1952/1952.json) | 1,187 | 166 | 1952-01-01 to 1952-12-30 | 0.1 MB |
+| [1952](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1950s/1952/1952.json) | 1,188 | 166 | 1952-01-01 to 1952-12-30 | 0.1 MB |
 | [1953](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1950s/1953/1953.json) | 1,011 | 128 | 1953-01-01 to 1953-12-31 | 0.1 MB |
 | [1954](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1950s/1954/1954.json) | 1,049 | 109 | 1954-01-01 to 1954-12-31 | 0.1 MB |
 | [1955](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1950s/1955/1955.json) | 773 | 128 | 1955-01-01 to 1955-12-31 | 0.1 MB |

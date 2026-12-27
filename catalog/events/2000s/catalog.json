@@ -7,7 +7,7 @@
  "id": "events-2000s",
  "title": "ComCat events of the 2000s",
  "description": "The ComCat partitions of the 2000s, one item per year; each item's `data` asset is a GeoParquet of the events. The columns, the recipes and the quirks are in the [collection agent guide](../AGENTS.md).",
- "updated": "2026-12-26T13:15:14Z",
+ "updated": "2026-12-27T13:29:06Z",
  "links": [
   {
    "rel": "root",

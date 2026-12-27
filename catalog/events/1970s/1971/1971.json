@@ -47,7 +47,7 @@
   "start_datetime": "1971-01-01T01:53:00.570Z",
   "end_datetime": "1971-12-31T22:37:27.560Z",
   "table:row_count": 9190,
-  "updated": "2026-12-25T06:16:00Z"
+  "updated": "2026-12-27T13:29:06Z"
  },
  "assets": {
   "data": {
@@ -58,8 +58,8 @@
    "roles": [
     "data"
    ],
-   "file:size": 482721,
-   "file:checksum": "1220cb722a0ed41dc3f57cc19cbbb29dcc7c51f21884c370372597b55d612bc6e0c4",
+   "file:size": 482709,
+   "file:checksum": "1220e3fe40a0360ebb574f8f7bd9f9605ee5515dde2311d11402c7fb2472db5f9351",
    "table:row_count": 9190,
    "table:primary_geometry": "geometry"
   }

@@ -11,7 +11,7 @@ One STAC item per partition. Each item's `data` asset is the GeoParquet of the C
 | [1932](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1930s/1932/1932.json) | 766 | 91 | 1932-01-01 to 1932-12-31 | 0.1 MB |
 | [1933](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1930s/1933/1933.json) | 1,452 | 101 | 1933-01-01 to 1933-12-30 | 0.1 MB |
 | [1934](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1930s/1934/1934.json) | 1,001 | 117 | 1934-01-01 to 1934-12-31 | 0.1 MB |
-| [1935](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1930s/1935/1935.json) | 1,025 | 111 | 1935-01-01 to 1935-12-31 | 0.1 MB |
+| [1935](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1930s/1935/1935.json) | 1,026 | 111 | 1935-01-01 to 1935-12-31 | 0.1 MB |
 | [1936](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1930s/1936/1936.json) | 907 | 105 | 1936-01-01 to 1936-12-30 | 0.1 MB |
 | [1937](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1930s/1937/1937.json) | 701 | 98 | 1937-01-02 to 1937-12-31 | 0.1 MB |
 | [1938](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1930s/1938/1938.json) | 709 | 149 | 1938-01-01 to 1938-12-30 | 0.1 MB |
