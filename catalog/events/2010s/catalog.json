@@ -7,7 +7,7 @@
  "id": "events-2010s",
  "title": "ComCat events of the 2010s",
  "description": "The ComCat partitions of the 2010s, one item per year; each item's `data` asset is a GeoParquet of the events. The columns, the recipes and the quirks are in the [collection agent guide](../AGENTS.md).",
- "updated": "2026-12-26T13:15:14Z",
+ "updated": "2026-12-28T16:49:22Z",
  "links": [
   {
    "rel": "root",

@@ -46,8 +46,8 @@
   "datetime": null,
   "start_datetime": "1935-01-01T01:12:43.430Z",
   "end_datetime": "1935-12-31T18:13:40.010Z",
-  "table:row_count": 1026,
-  "updated": "2026-12-27T13:29:06Z"
+  "table:row_count": 1028,
+  "updated": "2026-12-28T16:49:22Z"
  },
  "assets": {
   "data": {
@@ -58,9 +58,9 @@
    "roles": [
     "data"
    ],
-   "file:size": 80455,
-   "file:checksum": "1220992d3fe8e9e6f948673271f0bab7546398e0ceb9536a20698a42ee7792c8fa55",
-   "table:row_count": 1026,
+   "file:size": 80626,
+   "file:checksum": "1220f1affd9ba34a485b08818673c5f78bacec9382f41d543f12b6d7c8c82cd19ae7",
+   "table:row_count": 1028,
    "table:primary_geometry": "geometry"
   }
  },

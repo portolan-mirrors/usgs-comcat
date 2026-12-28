@@ -6,7 +6,7 @@ A Portolan mirror of the [ANSS Comprehensive Earthquake Catalog](https://earthqu
 
 | Collection | Id | Events at the last build | Origin times |
 |---|---|---|---|
-| [ANSS Comprehensive Earthquake Catalog (ComCat) events](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/collection.json) ([README](events/README.md)) | `events` | 4,936,939 | 1568-01-01 to 2026-12-27 |
+| [ANSS Comprehensive Earthquake Catalog (ComCat) events](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/collection.json) ([README](events/README.md)) | `events` | 4,937,355 | 1568-01-01 to 2026-12-28 |
 
 The current count is `table:row_count` in the collection, regenerated at every sync. Start with the [agent guide](AGENTS.md).
 
