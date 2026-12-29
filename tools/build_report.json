@@ -8,9 +8,9 @@
   ],
   "first_time": "1568-01-01T00:00:00.000Z",
   "last_build": {
-   "fetched": 48887,
+   "fetched": 47930,
    "listed_in_another": 0,
-   "removals": 921,
+   "removals": 926,
    "targets": [
     "1912",
     "1918",
@@ -74,9 +74,9 @@
     "2025",
     "2026"
    ],
-   "upserts": 47966
+   "upserts": 47004
   },
-  "last_time": "2026-12-28T16:41:14.809Z",
+  "last_time": "2026-12-29T14:57:21.076Z",
   "partitions": {
    "1900": {
     "bbox": [
@@ -355,10 +355,10 @@
      174.661,
      71.826
     ],
-    "file:checksum": "122080c8521a55ca668ccd10f3d0548fcc4c0e50a52712c4888c2bb323e5dc8c8319",
-    "file:size": 20441,
+    "file:checksum": "12200de86ceeaa6c5980ca480629511877477181da3748c9466cf05fdd800abef7d0",
+    "file:size": 20443,
     "first_time": "1918-01-04T04:32:43.750Z",
-    "hash": "1621427191275445593091:173",
+    "hash": "1615742160355210584560:173",
     "last_time": "1918-12-28T18:03:36.620Z",
     "m6_plus": 94,
     "rows": 173
@@ -1915,13 +1915,13 @@
      179.9981,
      86.6477
     ],
-    "file:checksum": "122054e934e90648fc15b2285c9c08204b2e23e98eb4b174e96b361a77035d2634c2",
-    "file:size": 9365758,
+    "file:checksum": "1220f6886e27fa046a75b981163e216e3caecb0ab4e09d3481e80e86f93cf151589d",
+    "file:size": 9366003,
     "first_time": "2022-01-01T00:01:06.780Z",
-    "hash": "1387311215837674344483306:150741",
+    "hash": "1387324911712899828328452:150742",
     "last_time": "2022-12-31T23:54:48.008Z",
     "m6_plus": 127,
-    "rows": 150741
+    "rows": 150742
    },
    "2023": {
     "bbox": [
@@ -1960,13 +1960,13 @@
      179.9994,
      87.0815
     ],
-    "file:checksum": "1220aa8c3ef7ffddd54b97b823c5682da01663f41cb4fee39883f80c575d0cce1e2c",
-    "file:size": 8944964,
+    "file:checksum": "1220b46575e8c5096fa86e1e5d5f0b0050c1c1b8f027f2663bce00810490a872fedd",
+    "file:size": 8944928,
     "first_time": "2025-01-01T00:02:10.026Z",
-    "hash": "1301336579313847369637746:140723",
+    "hash": "1301368053477838759985991:140727",
     "last_time": "2025-12-31T23:57:05.079Z",
     "m6_plus": 145,
-    "rows": 140723
+    "rows": 140727
    },
    "2026": {
     "bbox": [
@@ -1975,13 +1975,13 @@
      179.9991,
      86.6204
     ],
-    "file:checksum": "122066d3a49fd96e312645888b3898856d74977e89f7d127f54b483e45aa95e95e0a",
-    "file:size": 8981262,
+    "file:checksum": "1220f5ac2e3fb1c576fd78ba3755637bf219edb89654acf42097bf4806a973d24abe",
+    "file:size": 9010482,
     "first_time": "2026-01-01T00:00:05.482Z",
-    "hash": "1286248813712965910111868:139377",
-    "last_time": "2026-12-28T16:41:14.809Z",
+    "hash": "1289585292256435917854278:139762",
+    "last_time": "2026-12-29T14:57:21.076Z",
     "m6_plus": 137,
-    "rows": 139377
+    "rows": 139762
    },
    "pre-1900": {
     "bbox": [
@@ -1999,10 +1999,10 @@
     "rows": 642
    }
   },
-  "rows": 4937355,
+  "rows": 4937745,
   "tiles": {
-   "file:checksum": "12208a8d2cab72ca01fea05d72166a4511906b1febcb189abb045f3d7f0547d3e849",
-   "file:size": 221157156,
+   "file:checksum": "12203efd69beacf9c5bef65c2d43654ea424fe866dd90bad7d6c2dd47ae64055db1b",
+   "file:size": 221171335,
    "layer": "events",
    "mag_by_zoom": [
     [
@@ -2041,7 +2041,7 @@
    "max_mag": 9.5,
    "maxzoom": 10,
    "min_mag": 2.5,
-   "rows": 1084109,
+   "rows": 1084195,
    "tile_columns": [
     "id",
     "time",

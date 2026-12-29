@@ -46,8 +46,8 @@
   "datetime": null,
   "start_datetime": "2025-01-01T00:02:10.026Z",
   "end_datetime": "2025-12-31T23:57:05.079Z",
-  "table:row_count": 140723,
-  "updated": "2026-12-28T16:49:22Z"
+  "table:row_count": 140727,
+  "updated": "2026-12-29T15:09:01Z"
  },
  "assets": {
   "data": {
@@ -58,9 +58,9 @@
    "roles": [
     "data"
    ],
-   "file:size": 8944964,
-   "file:checksum": "1220aa8c3ef7ffddd54b97b823c5682da01663f41cb4fee39883f80c575d0cce1e2c",
-   "table:row_count": 140723,
+   "file:size": 8944928,
+   "file:checksum": "1220b46575e8c5096fa86e1e5d5f0b0050c1c1b8f027f2663bce00810490a872fedd",
+   "table:row_count": 140727,
    "table:primary_geometry": "geometry"
   }
  },
