@@ -42,12 +42,12 @@
  ],
  "properties": {
   "title": "ComCat events of 2026",
-  "description": "Every ComCat event with an origin time in 2026 (UTC): 2026-01-01 to 2026-12-30.",
+  "description": "Every ComCat event with an origin time in 2026 (UTC): 2026-01-01 to 2026-12-31.",
   "datetime": null,
   "start_datetime": "2026-01-01T00:00:05.482Z",
-  "end_datetime": "2026-12-30T14:18:29.860Z",
-  "table:row_count": 140096,
-  "updated": "2026-12-30T14:29:38Z"
+  "end_datetime": "2026-12-31T14:28:35.360Z",
+  "table:row_count": 140431,
+  "updated": "2026-12-31T14:42:14Z"
  },
  "assets": {
   "data": {
@@ -58,9 +58,9 @@
    "roles": [
     "data"
    ],
-   "file:size": 9033376,
-   "file:checksum": "1220441dbaad6082af2e7e7fc22dc9b48d06682e4cd4c53a682bcaebcd4617a43f07",
-   "table:row_count": 140096,
+   "file:size": 9070949,
+   "file:checksum": "12209f837ab29c2712c4bcba49b94012536d753f740399ae3d01abf4355bda789590",
+   "table:row_count": 140431,
    "table:primary_geometry": "geometry"
   }
  },

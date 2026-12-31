@@ -15,6 +15,6 @@ One STAC item per partition. Each item's `data` asset is the GeoParquet of the C
 | [2016](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2010s/2016/2016.json) | 126,304 | 147 | 2016-01-01 to 2016-12-31 | 7.6 MB |
 | [2017](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2010s/2017/2017.json) | 134,274 | 111 | 2017-01-01 to 2017-12-31 | 8.1 MB |
 | [2018](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2010s/2018/2018.json) | 190,560 | 134 | 2018-01-01 to 2018-12-31 | 11.3 MB |
-| [2019](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2010s/2019/2019.json) | 189,121 | 145 | 2019-01-01 to 2019-12-31 | 11.0 MB |
+| [2019](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2010s/2019/2019.json) | 189,129 | 145 | 2019-01-01 to 2019-12-31 | 11.0 MB |
 
 The columns, the recipes and the known limitations are in the collection's [README](../README.md) and [AGENTS.md](../AGENTS.md). Cite as: U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: Various, [doi:10.5066/F7MS3QZH](https://doi.org/10.5066/F7MS3QZH).
