@@ -8,7 +8,7 @@ Every event in the [ANSS Comprehensive Earthquake Catalog](https://earthquake.us
 
 ComCat "contains earthquake source parameters and related products contributed by seismic networks around the world" ([ComCat overview](https://earthquake.usgs.gov/data/comcat/)). Each row is one event as the FDSN event web service reports it: its preferred origin (time, epicenter, depth) and preferred magnitude, chosen by ComCat from the solutions of the contributing networks (`net` is the preferred source, `sources` lists every contributor, `ids` every id the event carries).
 
-At the last build the collection held 4,938,425 events, from 1568-01-01 to 2026-12-31. `table:row_count` in [collection.json](collection.json) is the current count, and the [agent guide](AGENTS.md) has the queries for counts by year, type and magnitude.
+At the last build the collection held 4,938,741 events, from 1568-01-01 to 2027-01-01. `table:row_count` in [collection.json](collection.json) is the current count, and the [agent guide](AGENTS.md) has the queries for counts by year, type and magnitude.
 
 ## Partitions
 
@@ -28,8 +28,8 @@ One item per year of origin time (UTC), grouped in one subcatalog per decade (`2
 | [1980s](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1980s/catalog.json) | 508,782 | 1,287 |
 | [1990s](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/1990s/catalog.json) | 723,960 | 1,535 |
 | [2000s](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2000s/catalog.json) | 1,021,790 | 1,585 |
-| [2010s](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2010s/catalog.json) | 1,373,803 | 1,494 |
-| [2020s](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2020s/catalog.json) | 1,105,017 | 935 |
+| [2010s](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2010s/catalog.json) | 1,373,809 | 1,494 |
+| [2020s](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2020s/catalog.json) | 1,105,327 | 935 |
 
 ## Quick start
 

@@ -12,6 +12,7 @@ One STAC item per partition. Each item's `data` asset is the GeoParquet of the C
 | [2023](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2020s/2023/2023.json) | 151,618 | 147 | 2023-01-01 to 2023-12-31 | 9.5 MB |
 | [2024](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2020s/2024/2024.json) | 155,899 | 99 | 2024-01-01 to 2024-12-31 | 9.6 MB |
 | [2025](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2020s/2025/2025.json) | 140,729 | 145 | 2025-01-01 to 2025-12-31 | 8.9 MB |
-| [2026](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2020s/2026/2026.json) | 140,431 | 139 | 2026-01-01 to 2026-12-31 | 9.1 MB |
+| [2026](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2020s/2026/2026.json) | 140,637 | 139 | 2026-01-01 to 2026-12-31 | 9.1 MB |
+| [2027](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-comcat/events/2020s/2027/2027.json) | 104 | 0 | 2027-01-01 to 2027-01-01 | 0.0 MB |
 
 The columns, the recipes and the known limitations are in the collection's [README](../README.md) and [AGENTS.md](../AGENTS.md). Cite as: U.S. Geological Survey, Earthquake Hazards Program, 2017, Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products: Various, [doi:10.5066/F7MS3QZH](https://doi.org/10.5066/F7MS3QZH).

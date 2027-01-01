@@ -47,7 +47,7 @@
   "start_datetime": "2025-01-01T00:02:10.026Z",
   "end_datetime": "2025-12-31T23:57:05.079Z",
   "table:row_count": 140729,
-  "updated": "2026-12-31T14:42:14Z"
+  "updated": "2027-01-01T15:04:14Z"
  },
  "assets": {
   "data": {
@@ -58,8 +58,8 @@
    "roles": [
     "data"
    ],
-   "file:size": 8944726,
-   "file:checksum": "12207de6a8e2c4ef4f0586362feb865ec34a1986542726eedb7408f029adabf60a95",
+   "file:size": 8944733,
+   "file:checksum": "12200bea4fe978d9baadff2f3f8a2c8a634ad79e25ab3fd27b9b0dc44ad58e8e8876",
    "table:row_count": 140729,
    "table:primary_geometry": "geometry"
   }

@@ -7,7 +7,7 @@
  "id": "events-2020s",
  "title": "ComCat events of the 2020s",
  "description": "The ComCat partitions of the 2020s, one item per year; each item's `data` asset is a GeoParquet of the events. The columns, the recipes and the quirks are in the [collection agent guide](../AGENTS.md).",
- "updated": "2026-12-31T14:42:14Z",
+ "updated": "2027-01-01T15:04:14Z",
  "links": [
   {
    "rel": "root",
@@ -80,6 +80,12 @@
    "href": "./2026/2026.json",
    "type": "application/geo+json",
    "title": "ComCat events of 2026"
+  },
+  {
+   "rel": "item",
+   "href": "./2027/2027.json",
+   "type": "application/geo+json",
+   "title": "ComCat events of 2027"
   },
   {
    "rel": "alternate",
